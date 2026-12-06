@@ -21,4 +21,8 @@ Allow: /
 User-agent: *
 Allow: /
 
+# Customer results stay crawlable so their noindex tags can be seen.
+# report.html and thanks.html are noindex and are not in the sitemap.
+# archive/ keeps retired page wording and is also noindex.
+
 Sitemap: https://namedscan.com/sitemap.xml

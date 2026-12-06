@@ -1,0 +1,18 @@
+# Cloudflare Pages response headers.
+# Meta robots on these pages is the primary noindex signal.
+# These headers repeat it for hosts that honor _headers.
+
+/report.html
+  X-Robots-Tag: noindex, nofollow
+
+/thanks.html
+  X-Robots-Tag: noindex, nofollow
+
+/archive/*
+  X-Robots-Tag: noindex, nofollow
+
+/archive/ai-visibility-check/
+  X-Robots-Tag: noindex, nofollow
+
+/archive/ai-visibility-check/index.html
+  X-Robots-Tag: noindex, nofollow
