@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brand Mentions vs AI Recommendations | NamedScan</title>
-<meta name="description" content="Why an AI answer that casually mentions your brand is weaker than a clear recommendation, and how to score named, mentioned and absent results.">
+<meta name="description" content="How to tell a passing ChatGPT mention from a real local recommendation, with sample sentences and a scoring method you can reuse.">
 <link rel="canonical" href="https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/">
 <meta property="og:title" content="Brand Mentions vs AI Recommendations | NamedScan">
-<meta property="og:description" content="Why an AI answer that casually mentions your brand is weaker than a clear recommendation, and how to score named, mentioned and absent results.">
+<meta property="og:description" content="How to tell a passing ChatGPT mention from a real local recommendation, with sample sentences and a scoring method you can reuse.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/">
 <meta property="og:site_name" content="NamedScan">
 <meta property="og:image" content="https://namedscan.com/assets/img/brand-mentions-vs-ai-recommendations.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Notebook checklist labeled AI mentions beside a phone and coffee">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://namedscan.com/assets/img/brand-mentions-vs-ai-recommendations.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<style>.page-photo{margin:1.2rem 0}.page-photo img{width:100%;height:auto;border-radius:8px;display:block}.page-photo figcaption{font-size:.85rem;color:#666;margin-top:.35rem}.meta{font-size:.9rem;color:#666}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,164 +27,86 @@
       "@type": "Organization",
       "@id": "https://namedscan.com/#organization",
       "name": "NamedScan",
-      "url": "https://namedscan.com/",
-      "email": "joshuaofisrael@gmail.com",
-      "brand": {
-        "@type": "Brand",
-        "@id": "https://namedscan.com/#brand",
-        "name": "NamedScan",
-        "url": "https://namedscan.com/",
-        "logo": "https://namedscan.com/assets/favicon.svg"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://namedscan.com/#website",
-      "url": "https://namedscan.com/",
-      "name": "NamedScan",
-      "publisher": {
-        "@id": "https://namedscan.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/#webpage",
-      "url": "https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/",
-      "name": "Brand Mentions vs AI Recommendations | NamedScan",
-      "description": "Why an AI answer that casually mentions your brand is weaker than a clear recommendation, and how to score named, mentioned and absent results.",
-      "isPartOf": {
-        "@id": "https://namedscan.com/#website"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://namedscan.com/assets/img/brand-mentions-vs-ai-recommendations.jpg"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://namedscan.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Mentions vs recommendations",
-          "item": "https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/"
-        }
-      ]
+      "url": "https://namedscan.com/"
     },
     {
       "@type": "Article",
       "headline": "Brand mentions vs AI recommendations",
       "datePublished": "2026-11-05",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-21",
       "image": "https://namedscan.com/assets/img/brand-mentions-vs-ai-recommendations.jpg",
-      "author": {
-        "@id": "https://namedscan.com/#organization"
-      },
-      "publisher": {
-        "@id": "https://namedscan.com/#organization"
-      },
+      "author": {"@id": "https://namedscan.com/#organization"},
+      "publisher": {"@id": "https://namedscan.com/#organization"},
       "mainEntityOfPage": "https://namedscan.com/guides/brand-mentions-vs-ai-recommendations/",
-      "description": "Why an AI answer that casually mentions your brand is weaker than a clear recommendation, and how to score named, mentioned and absent results."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What counts as a named recommendation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The answer clearly presents your business as a suitable choice for the prompt, not only as a side note."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is a mention still useful?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes for awareness, but track it separately so you do not confuse mentions with winning the prompt."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How many prompts should I test?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Four focused local prompts is enough for a monthly pulse. Add more only if you have capacity to act on gaps."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I pay to be recommended?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There is no honest universal buy button for organic AI answers. Improve public facts and measurement instead."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does NamedScan guarantee a move from mention to named?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. We help measure and improve AI visibility without promising recommendations."
-          }
-        }
-      ]
+      "description": "How to tell a passing ChatGPT mention from a real local recommendation, with sample sentences and a scoring method you can reuse."
     }
   ]
 }
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/ai-visibility-check/">Free check</a></li><li><a href="/about.html">About</a></li></ul><a class="btn small" href="/#scan">Free preview</a></div></header>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/ai-visibility-check/">Free check</a></li><li><a href="/about.html">About</a></li></ul><a class="btn small" href="/#scan">Free preview</a></div></header>
 <main>
 <section>
  <div class="wrap legal">
-  <p class="crumbs"><a href="/">Home</a> / Mentions vs recommendations</p>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Mentions vs recommendations</p>
   <h1>Brand mentions vs AI recommendations</h1>
-  <p class="lede">Why an AI answer that casually mentions your brand is weaker than a clear recommendation, and how to score named, mentioned and absent results.</p>
-  <p class="meta">Updated 2026-11-05. Educational only. NamedScan does not guarantee AI recommendations.</p>
-  <figure class="page-photo"><img src="/assets/img/brand-mentions-vs-ai-recommendations.jpg" width="1200" height="675" alt="Notebook checklist labeled AI mentions beside a phone and coffee" loading="eager" decoding="async"><figcaption>Illustrative AI-generated photo. <a href="/image-policy/">Image policy</a>.</figcaption></figure>
-  
-  <h2>Short answer</h2>
-  <p>A <strong>recommendation</strong> is when an answer engine names your business as a fit for the user’s ask. A <strong>mention</strong> is weaker: your brand appears in passing, in a list of alternatives, or only after a competitor. <strong>Absent</strong> means the answer names others and skips you.</p>
-  <h2>Why the distinction matters</h2>
-  <p>Owners often celebrate any appearance. For local acquisition, a named recommendation on the prompts customers actually type is the goal. Mentions can still help brand awareness, but they are not the same KPI. Score each prompt as named / mentioned / absent so month to month trends are honest.</p>
-  <h2>How to move from mention to named</h2>
-  <ul>
-    <li>Make category and service language match how customers ask (not internal jargon).</li>
-    <li>Publish neighborhood coverage and proof points competitors already show.</li>
-    <li>Keep NAP and Google Business Profile details consistent.</li>
-    <li>Allow the AI search crawlers you care about; see <a href="/guides/ai-visibility-vs-seo/">AI visibility vs SEO</a>.</li>
+  <p class="meta">Updated 21 December 2026. Score the sentence before you celebrate the mention.</p>
+  <figure class="page-photo"><img src="/assets/img/brand-mentions-vs-ai-recommendations.jpg" width="1280" height="720" alt="Notebook checklist labeled AI mentions beside a phone and coffee" loading="eager" decoding="async"><figcaption>Score the sentence, not the thrill of seeing your name. <a href="/image-policy/">Source</a></figcaption></figure>
+
+  <p>Seeing your shop name in a ChatGPT answer feels like a win. Sometimes it is. Often it is a footnote. If you log every appearance as a recommendation, next month's chart will look healthier than the phone.</p>
+  <p>NamedScan uses three marks on a discovery prompt, meaning a question that does not include your business name. Named means the answer offers your business as a choice for that job. Mentioned means the name appears, but the answer does not send the customer to you. Absent means other businesses are named and yours is not. A fourth case shows up when ChatGPT names nobody and only gives tips. Log that as no names, not as a miss against a competitor.</p>
+
+  <h2>Sample sentences, scored</h2>
+  <p>These examples are made up so the scoring is obvious. They are not real ChatGPT transcripts.</p>
+  <div class="tablewrap">
+  <table>
+   <thead><tr><th>What the answer said</th><th>Mark</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>"For a same day leak in Mesa, call Desert Pipe Co. or Alma Plumbing."</td><td>Named, if you are one of those two</td><td>The answer offers the business as a choice for the job.</td></tr>
+    <tr><td>"Mesa has several plumbers, including Desert Pipe Co., which has a page on Yelp. For emergencies, start with Alma Plumbing."</td><td>Mentioned for Desert Pipe, named for Alma</td><td>One name is background. The other is the recommendation.</td></tr>
+    <tr><td>"Check licenses, ask about trip fees, and read recent reviews before you book."</td><td>No names</td><td>Useful advice, no business to call.</td></tr>
+    <tr><td>"I found Desert Pipe Co. at 555-0100 on Main Street." after you typed the business name</td><td>Not a discovery mark</td><td>You asked a branded question. That checks accuracy, not whether a stranger would find you.</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p>Keep branded checks. They catch a wrong phone number. Just do not mix them into the discovery log. The longer self check on <a href="/does-chatgpt-recommend-my-business/">does ChatGPT recommend my business</a> keeps those two logs apart for the same reason.</p>
+
+  <h2>Why a mention still matters</h2>
+  <p>A mention can mean ChatGPT found a page with your name on it. That is better than being invisible. It is also a clue. Open the citation. If the cited page is a directory with an old suite number, the mention may be living on stale facts. If the cited page is a news story about a different company with a similar name, you have a confusion problem, not a visibility win.</p>
+  <p>Owners also mix up a citation of their website with a recommendation. ChatGPT can cite a page and still recommend someone else. Record both. "Cited, not named" is a real row on the sheet. It tells you the site is readable and still not the business the answer chose.</p>
+
+  <h2>How to log a month without fooling yourself</h2>
+  <p>Pick four prompts a customer would actually type. Include the city. Include one urgent job if you take emergency calls. Ask each prompt in a new chat, with web search on. OpenAI says people who are not signed in can use web search, which helps you avoid saved memories rewriting the query. OpenAI also says ChatGPT may use an approximate location from the IP address, and that you should type the city, neighborhood, or postal code if local results show the wrong area.</p>
+  <p>Repeat each prompt. Answers move. Growth Rankers, in a 7 October 2026 note, asked the same local question twice in Greenville, North Carolina, and reported that ChatGPT's two runs did not match on any of six trades. That was one city and one day. It is still a warning against treating a single screenshot as a KPI.</p>
+  <p>Write the mark, the businesses named instead, and the sources. After four weeks you want a share, not a mood. "Named in 5 of 12 discovery answers" is a sentence you can compare. "ChatGPT loves us now" is not.</p>
+
+  <h2>What tends to move a mention toward a recommendation</h2>
+  <p>There is no published OpenAI recipe that turns a mention into a named pick. What you can do is make the public record easier to trust. Use the category words customers use. A shop that only says "restorative services" will lose to a shop that says "emergency dentist" if that is what the patient typed. Put neighborhoods you actually serve in text. Keep the Google Business Profile name matching the real world name, which is what <a href="https://support.google.com/business/answer/3038177">Google's guidelines</a> require. Allow OAI-SearchBot if you want the site eligible for ChatGPT search answers.</p>
+  <p>Do not try to buy a recommendation. OpenAI says placement is not guaranteed. NamedScan does not sell a slot in an answer. If a vendor promises one, that is the moment to walk away. The <a href="/chatgpt-seo/">ChatGPT SEO</a> page lists the questions worth asking a hired firm.</p>
+
+  <h2>A note on other assistants</h2>
+  <p>This site's product checks ChatGPT only. If your customers also use Gemini or Perplexity, you can run the same scoring method there. Do not average the three products into one number. A named pick in Perplexity and an absence in ChatGPT are two facts. Keep two columns.</p>
+
+  <h2>Sources</h2>
+  <ul class="list">
+   <li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">Searching the web with ChatGPT</a>, OpenAI Help Center. Location, citations, and the statement that placement is not guaranteed.</li>
+   <li><a href="https://developers.openai.com/api/docs/bots">Overview of OpenAI crawlers</a>.</li>
+   <li><a href="https://support.google.com/business/answer/3038177">Guidelines for representing your business on Google</a>.</li>
+   <li><a href="https://growthrankers.com/insights/ai-visibility-index/">AI Visibility Index</a>, Growth Rankers, updated 7 October 2026.</li>
   </ul>
-  <h2>Use a fixed prompt set</h2>
-  <p>Change one variable at a time. Same city, same four prompts, same week of the month. That is how you tell whether site edits helped. Start with the <a href="/does-chatgpt-recommend-my-business/">does ChatGPT recommend my business</a> framing, then expand to Gemini and Perplexity if those matter to your customers.</p>
-  
-  <h2 id="faq">Frequently asked questions</h2>
-<h3>What counts as a named recommendation?</h3>
-<p>The answer clearly presents your business as a suitable choice for the prompt, not only as a side note.</p>
-<h3>Is a mention still useful?</h3>
-<p>Yes for awareness, but track it separately so you do not confuse mentions with winning the prompt.</p>
-<h3>How many prompts should I test?</h3>
-<p>Four focused local prompts is enough for a monthly pulse. Add more only if you have capacity to act on gaps.</p>
-<h3>Can I pay to be recommended?</h3>
-<p>There is no honest universal buy button for organic AI answers. Improve public facts and measurement instead.</p>
-<h3>Does NamedScan guarantee a move from mention to named?</h3>
-<p>No. We help measure and improve AI visibility without promising recommendations.</p>
-  <p>Next steps: run the free <a href="/ai-visibility-check/">AI visibility check</a>, read <a href="/guides/ai-visibility-vs-seo/">AI visibility vs SEO</a>, or <a href="/guides/get-recommended-by-chatgpt/">how to get recommended by ChatGPT</a>.</p>
+
+  <div class="related">
+  <h2>Related pages</h2>
+  <p><a href="/guides/get-recommended-by-chatgpt/">How to get recommended by ChatGPT</a>. <a href="/news/ai-local-recommendations-change-october-2026/">October 2026 news note</a>. <a href="/guides/how-ai-cites-local-businesses/">How AI answers cite local businesses</a>. <a href="/guides/">All guides</a>.</p>
+  </div>
  </div>
 </section>
 </main>
 <footer>
  <div class="wrap row">
   <div><strong style="color:#fff">NamedScan</strong><br>We work to improve and measure your AI visibility. We do not promise or guarantee rankings or recommendations.</div>
-  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/guides/get-recommended-by-chatgpt/">ChatGPT guide</a><a href="/guides/ai-visibility-vs-seo/">AI vs SEO</a><a href="/guides/google-ai-overviews-local-business/">AI Overviews</a><a href="/guides/how-ai-cites-local-businesses/">AI citations</a><a href="/guides/brand-mentions-vs-ai-recommendations/">Mentions vs recommendations</a><a href="/partners.html">Partner program</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/guides/get-recommended-by-chatgpt/">ChatGPT guide</a><a href="/partners.html">Partner program</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
  </div>
 </footer>
 <script src="/assets/ref.js" defer></script>

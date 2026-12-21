@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OAI-SearchBot and robots.txt for local business sites | NamedScan</title>
+<meta name="description" content="How to read robots.txt for OAI-SearchBot, keep GPTBot as a separate choice, and check the firewall settings OpenAI says can still block ChatGPT search.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/oai-searchbot-robots-txt/">
+<meta property="og:title" content="OAI-SearchBot and robots.txt for local business sites | NamedScan">
+<meta property="og:description" content="How to read robots.txt for OAI-SearchBot, keep GPTBot as a separate choice, and check the firewall settings OpenAI says can still block ChatGPT search.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/oai-searchbot-robots-txt/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/img/robots-txt-laptop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/img/robots-txt-laptop.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://namedscan.com/#organization","name":"NamedScan","url":"https://namedscan.com/"},{"@type":"Article","headline":"OAI-SearchBot and robots.txt for local business sites","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@id":"https://namedscan.com/#organization"},"publisher":{"@id":"https://namedscan.com/#organization"},"image":"https://namedscan.com/assets/img/robots-txt-laptop.jpg","mainEntityOfPage":"https://namedscan.com/guides/oai-searchbot-robots-txt/","description":"How to read robots.txt for OAI-SearchBot, keep GPTBot as a separate choice, and check the firewall settings OpenAI says can still block ChatGPT search."}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/ai-visibility-check/">Free check</a></li><li><a href="/about.html">About</a></li></ul><a class="btn small" href="/#scan">Free preview</a></div></header>
+<main>
+<section>
+ <div class="wrap legal">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / OAI-SearchBot and robots.txt</p>
+  <h1>OAI-SearchBot and robots.txt for a local business site</h1>
+  <p class="meta">Published 21 December 2026. Educational only. NamedScan does not guarantee AI recommendations.</p>
+  <figure class="page-photo"><img src="/assets/img/robots-txt-laptop.jpg" width="1280" height="720" alt="A laptop on a desk showing a robots.txt file beside a mug of coffee" loading="eager" decoding="async"><figcaption>The file lives at your domain, slash robots.txt. Open it in a browser before you edit anything. <a href="/image-policy/">Source</a></figcaption></figure>
+
+  <p>If ChatGPT never cites your website, the cause is sometimes sitting in a text file most owners have never opened. OpenAI says OAI-SearchBot is the crawler used to surface websites in ChatGPT search. Sites that opt out will not be shown in ChatGPT search answers, though they can still appear as navigational links. Allowing the crawler does not mean you will be recommended. Blocking it is a reliable way to stay out of those answers.</p>
+  <p>This page is the file check. It is not a ranking trick. OpenAI also says ChatGPT ranks search results using multiple factors, and that placement is not guaranteed.</p>
+
+  <h2>Open the file the way a crawler would</h2>
+  <p>In a browser, go to your real domain followed by <code>/robots.txt</code>. Use https if the site uses https. If you see a 404 page, you do not have a robots.txt block. That is different from an allow rule. A missing file usually means crawlers may fetch public pages, unless a firewall or host setting stops them. If you see a download of plain text, read every line.</p>
+  <p>Look first for a group that names OAI-SearchBot. Then look at the star group, <code>User-agent: *</code>, which applies to crawlers that do not have their own group. A line that says <code>Disallow: /</code> under either of those groups is the line that matters. It tells that crawler to stay out of the whole site.</p>
+  <p>Also look for a block on a folder that holds your service pages. A shop can allow the homepage and still hide <code>/services/</code>. ChatGPT cannot quote a page it is not allowed to fetch.</p>
+
+  <h2>Four crawlers, four different jobs</h2>
+  <p>OpenAI's crawler overview is the page to keep open while you edit. The jobs are not interchangeable.</p>
+  <div class="tablewrap">
+  <table>
+   <thead><tr><th>Name</th><th>What OpenAI says it is for</th><th>robots.txt</th></tr></thead>
+   <tbody>
+    <tr><td>OAI-SearchBot</td><td>Surfacing websites in ChatGPT search features</td><td>This is the search switch. Opting out keeps the site out of ChatGPT search answers.</td></tr>
+    <tr><td>GPTBot</td><td>Crawling content that may be used to train generative AI foundation models</td><td>Independent of search. You can allow search and disallow training.</td></tr>
+    <tr><td>ChatGPT-User</td><td>Certain user actions in ChatGPT and custom GPTs. A person asked a question, and ChatGPT may visit a page.</td><td>OpenAI says robots.txt may not apply, because a person triggered the visit. This agent is not used to decide search inclusion.</td></tr>
+    <tr><td>OAI-AdsBot</td><td>Checking landing pages submitted as ads on ChatGPT</td><td>Only visits pages submitted as ads. Not the organic search crawler.</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p>A common mistake is blocking GPTBot and assuming ChatGPT search is blocked too. Another is allowing GPTBot and assuming search is allowed. OpenAI's own example is the split: allow OAI-SearchBot to appear in search results, disallow GPTBot if you do not want crawled content used for training. If both are allowed, OpenAI says it may use the results of one crawl for both purposes.</p>
+
+  <h2>A robots.txt pattern that matches OpenAI's example</h2>
+  <p>If you want ChatGPT search eligibility and you do not want training, the file can look like this. Keep any private paths your site already needs. This is a pattern, not a file to paste blindly over a working robots.txt.</p>
+  <pre>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /</pre>
+  <p>If you add a named group for OAI-SearchBot, remember how robots.txt matching works. A crawler follows the most specific group that names it. Paths you disallowed only under the star group will not automatically apply to OAI-SearchBot once that named group exists. If checkout, account, or internal search pages should stay private, repeat those Disallow lines inside the OAI-SearchBot group.</p>
+  <p>Do not add a Disallow for the whole site "just in case." That is the line that opts you out.</p>
+
+  <h2>The host can block the crawler even when robots.txt looks fine</h2>
+  <p>OpenAI's ChatGPT search help article says that to make a website eligible for inclusion, you should allow OAI-SearchBot to crawl the site and confirm that the website host or content delivery network allows traffic from OpenAI's published searchbot IP addresses. Those addresses are listed at <a href="https://openai.com/searchbot.json">openai.com/searchbot.json</a>. A security plugin that blocks unknown bots can undo a perfect robots.txt file.</p>
+  <p>If you use a firewall, look for a bot fight mode, a challenge page, or a country block that would stop a crawler from fetching HTML. You do not need to become a security engineer. You do need to ask whoever hosts the site whether OAI-SearchBot is being challenged. OpenAI publishes the user agent string on the crawler page. The version number can change. The token OAI-SearchBot is the part to search for in logs.</p>
+
+  <h2>Wait a day, then retest</h2>
+  <p>OpenAI says it can take about 24 hours from a robots.txt update for search systems to adjust. Editing the file at 9 a.m. and asking ChatGPT at 9:15 is not a fair retest. Save the old file, make the change, wait, then run the same customer questions again. The prompt method is on <a href="/does-chatgpt-recommend-my-business/">does ChatGPT recommend my business</a>.</p>
+  <p>If you later decide to opt out, reverse the allow rule and wait again. Do not expect yesterday's citation to vanish in the same minute.</p>
+
+  <h2>noindex and a blocked crawler fight each other</h2>
+  <p>OpenAI's publisher FAQ says that if a page blocks OAI-SearchBot, ChatGPT may still surface the link and title in ChatGPT Atlas when a search provider already has the URL, unless the page uses noindex. The crawler has to be allowed to crawl the page to read a noindex tag. If your goal is "do not quote my sentences," blocking search is the documented path. If your goal is "do not even show the link," the FAQ points to noindex, which the crawler must be able to read. Most local businesses want the opposite: they want the pages read. This note is here so you do not copy a publisher's opt out by accident.</p>
+  <p>The same FAQ says ChatGPT adds <code>utm_source=chatgpt.com</code> on referral links. If analytics starts showing that label, someone clicked through from ChatGPT. That is traffic. It is not proof that you were recommended on every related question.</p>
+
+  <h2>What this check will not fix</h2>
+  <p>Allowing the crawler does not repair a wrong phone number, an empty Google Business Profile, or a homepage that never names the city. Those are separate jobs. See <a href="/guides/google-business-profile-ai-visibility/">Google Business Profile and AI visibility</a> and <a href="/guides/nap-consistency-local-listings/">listing consistency</a>. It also does not change Google Search. Googlebot is a different crawler. Blocking OAI-SearchBot does not remove you from Google, and allowing it does not raise a Maps ranking.</p>
+  <p>Google's Search Central guide says Google Search does not use llms.txt. An llms.txt file is not a substitute for robots.txt, and robots.txt is not a substitute for readable service pages. If the crawler can fetch a page that only contains a photo of a menu, you still have a content problem.</p>
+
+  <h2>A ten minute checklist</h2>
+  <p>Open robots.txt. Write down whether OAI-SearchBot is allowed, blocked, or not mentioned. Write down the same for GPTBot. Confirm the host is not challenging the crawler. Confirm service pages are not in a disallowed folder. If you change the file, save a copy of the old one. Wait about a day. Ask four customer questions in ChatGPT with web search on, and log whether your site is cited. Then go back to the listing work. NamedScan can run the ChatGPT questions for you in a <a href="/ai-visibility-check/">free preview</a>. The preview does not edit robots.txt.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Does allowing OAI-SearchBot put me into ChatGPT answers?</strong> No. OpenAI says it helps make the site eligible, and that placement is not guaranteed.</p>
+  <p><strong>Can I allow search and refuse training?</strong> Yes. OpenAI documents those as independent settings.</p>
+  <p><strong>My robots.txt is empty except for a sitemap line. Am I blocked?</strong> A sitemap line is not a block. Check the host and the CDN next.</p>
+  <p><strong>Should a dental office or a law office block search crawlers?</strong> That is an owner decision. This page does not give legal advice. If you want to be eligible for ChatGPT search answers, OpenAI's documented path is to allow OAI-SearchBot.</p>
+
+  <h2>Sources</h2>
+  <ul class="list">
+   <li><a href="https://developers.openai.com/api/docs/bots">Overview of OpenAI crawlers</a>. OAI-SearchBot, GPTBot, ChatGPT-User, OAI-AdsBot, and the note that a robots.txt change can take about 24 hours.</li>
+   <li><a href="https://openai.com/searchbot.json">OAI-SearchBot IP addresses</a>, published by OpenAI.</li>
+   <li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">Searching the web with ChatGPT</a>. Eligibility, published IPs, and the statement that placement is not guaranteed.</li>
+   <li><a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">Publishers and Developers FAQ</a>. Crawler access, noindex, and the chatgpt.com referral label.</li>
+   <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central guide to generative AI features</a>. Google Search does not use llms.txt.</li>
+  </ul>
+
+  <div class="related">
+  <h2>Related pages</h2>
+  <p><a href="/chatgpt-seo/">ChatGPT SEO</a>. <a href="/guides/how-ai-cites-local-businesses/">How AI answers cite local businesses</a>. <a href="/guides/get-recommended-by-chatgpt/">How to get recommended by ChatGPT</a>. <a href="/guides/">All guides</a>.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>We work to improve and measure your AI visibility. We do not promise or guarantee rankings or recommendations.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/guides/get-recommended-by-chatgpt/">ChatGPT guide</a><a href="/partners.html">Partner program</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+</footer>
+<script src="/assets/ref.js" defer></script>
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>
