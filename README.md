@@ -1,17 +1,16 @@
 # NamedScan
 
-Static marketing site for NamedScan, an AI visibility report product.
-Hosted free on GitHub Pages from the `main` branch root at https://namedscan.com (CNAME file). No build step.
+Static reference site on AI search visibility. Hosted as a static site at https://namedscan.com (CNAME file). No build step.
 
-Backend: Cloudflare Worker `namedscan-api` (source in the private workspace, not in this repo). The site only calls https://namedscan-api.joshofisrael.workers.dev; no API keys live in this repo.
+The homepage, navigation, guides, and free tools are the main site. There is no checkout. Visitors who want further information on AI SEO can use `/contact/`.
 
-* `index.html` home (hero, how it works, sample report, pricing, hidden results, FAQ, lead form)
-* `privacy.html` privacy policy
-* `assets/` CSS, JS, favicon
-* `data/results.json` controls the Results section. It stays hidden unless `verified` is `true` and `items` holds real, evidenced numbers. Never add example or projected figures.
+* `index.html` home
+* `guides/` evergreen guides
+* `tools/` and `ai-visibility-check/` free client-side tools
+* `about.html`, `editorial/`, `privacy.html`, `contact/`
+* `js/tracking-config.js` and `js/tracking.js` GA4
+* `robots.txt`, `sitemap.xml`, `llms.txt`
 
-Scan form: `assets/scanform.js` posts to the API; `assets/report.js` renders the report and builds the PDF in the browser (jsPDF, MIT, vendored in `assets/vendor`). `thanks.html` is the Stripe success page (access key + first report), `report.html` opens private report links.
+Copy rule: do not promise or guarantee rankings or citations. Do not add visible production-method labels on images.
 
-Copy rules: no hyphens or dashes in visible copy; never promise or guarantee rankings. Current scans use ChatGPT with live web search only. The audience is small businesses.
-
-Custom domain: namedscan.com (Namecheap DNS: A records to GitHub Pages, www CNAME to joshuaofisrael.github.io).
+Custom domain: namedscan.com.

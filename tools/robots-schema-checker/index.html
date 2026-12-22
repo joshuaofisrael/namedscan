@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI crawler robots.txt and schema checker | NamedScan</title>
+<meta name="description" content="Paste robots.txt or JSON-LD to check AI search crawlers and Organization, FAQ, and Product markup. Runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/tools/robots-schema-checker/">
+<meta property="og:title" content="AI crawler robots.txt and schema checker | NamedScan">
+<meta property="og:description" content="Paste robots.txt or JSON-LD to check AI search crawlers and Organization, FAQ, and Product markup. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://namedscan.com/tools/robots-schema-checker/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NamedScan robots.txt and schema checker", "url": "https://namedscan.com/tools/robots-schema-checker/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal" style="max-width:920px">
+<p class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Robots and schema checker</p>
+<h1>AI crawler robots.txt and schema checker</h1>
+<p class="lede">This tool reads robots.txt the way a simple parser does: it finds the most specific User-agent group, then the longest matching Allow or Disallow path. It also reads JSON-LD for Organization, LocalBusiness, FAQPage, Product, and WebSite fields. It cannot see firewall rules, CDN bot fights, or a noindex tag.</p>
+<p>Vendor behavior is summarized from public docs: <a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a>, <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity crawlers</a>, <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic crawlers</a>, and <a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a>. ChatGPT-User and Perplexity-User may ignore robots.txt because a person triggered the fetch.</p>
+
+<div class="tool-panel">
+<h2>1. Check a robots.txt file</h2>
+<p>Paste the contents of <code>https://yourdomain.com/robots.txt</code>. Choose the path you care about, usually <code>/</code> or a key article path.</p>
+<label>Path to test <input id="robots-path" value="/"></label>
+<label>robots.txt <textarea id="robots-input" placeholder="User-agent: *&#10;Allow: /"></textarea></label>
+<div class="actions"><button class="btn" type="button" id="robots-run">Check crawlers</button><button class="btn ghost" type="button" id="robots-sample">Load a sample</button></div>
+<div id="robots-output"></div>
+</div>
+
+<div class="tool-panel">
+<h2>2. Check schema markup</h2>
+<p>Paste page HTML or a JSON-LD object. The checker looks for required-looking fields. It does not certify Google rich-result eligibility.</p>
+<label>HTML or JSON-LD <textarea id="schema-input" placeholder='{"@context":"https://schema.org","@type":"Organization","name":"Example","url":"https://example.com/"}'></textarea></label>
+<div class="actions"><button class="btn" type="button" id="schema-run">Check markup</button></div>
+<div id="schema-output"></div>
+</div>
+
+<div class="tool-panel">
+<h2>3. Generate a starter robots.txt</h2>
+<p>This writes a readable starting file. Merge it with rules you already need for staging paths, carts, or private folders. Do not replace a working file blindly.</p>
+<label class="check-item"><input type="checkbox" id="goal-search" checked> Allow documented AI search crawlers and Googlebot</label>
+<label>Training and non-Search grounding
+<select id="goal-train"><option value="leave">Leave training crawlers to the wildcard rule</option><option value="allow">Explicitly allow GPTBot, ClaudeBot, and Google-Extended</option><option value="block">Disallow GPTBot, ClaudeBot, and Google-Extended</option></select>
+</label>
+<label>Sitemap URL <input id="gen-sitemap" placeholder="https://example.com/sitemap.xml"></label>
+<div class="actions"><button class="btn" type="button" id="gen-robots">Generate robots.txt</button></div>
+<div class="copybox"><textarea id="robots-generated" readonly></textarea><button class="btn ghost" type="button" id="copy-robots">Copy</button></div>
+</div>
+
+<div class="tool-panel">
+<h2>4. Generate Organization JSON-LD</h2>
+<div class="tool-row">
+<label>Type <select id="org-type"><option>Organization</option><option>LocalBusiness</option><option>Corporation</option></select></label>
+<label>Public name <input id="org-name" placeholder="Example Brand"></label>
+<label>Official URL <input id="org-url" placeholder="https://example.com/"></label>
+<label>Logo URL <input id="org-logo" placeholder="https://example.com/logo.png"></label>
+</div>
+<label>One-sentence description <input id="org-desc" placeholder="What the organization does"></label>
+<label>sameAs URLs, one per line <textarea id="org-sameas" placeholder="https://www.wikidata.org/wiki/Q0"></textarea></label>
+<div class="actions"><button class="btn" type="button" id="gen-schema">Generate JSON-LD</button></div>
+<div class="copybox"><textarea id="schema-generated" readonly></textarea><button class="btn ghost" type="button" id="copy-schema">Copy</button></div>
+<p class="note">Wrap the JSON in <code>&lt;script type="application/ld+json"&gt;</code> on the page. The name and URL must match the visible page.</p>
+</div>
+<p>Related: <a href="/guides/ai-crawlers-robots-txt/">crawler guide</a>, <a href="/guides/schema-markup-for-ai-search/">schema guide</a>, <a href="/ai-visibility-check/">brand checklist</a>.</p>
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+<script src="/assets/tools-robots.js" defer></script>
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>

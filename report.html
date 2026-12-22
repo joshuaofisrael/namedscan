@@ -4,28 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your report | NamedScan</title>
-<meta name="description" content="Your NamedScan AI visibility report: whether ChatGPT recommends, mentions or misses your business, and what to fix first.">
+<meta name="description" content="Open a NamedScan custom report from a private link.">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://namedscan.com/report.html">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css">
+<meta property="og:title" content="Your report | NamedScan">
+<meta property="og:description" content="Open a NamedScan custom report from a private link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://namedscan.com/report.html">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
 
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/ai-visibility-check/">Free check</a></li><li><a href="/about.html">About</a></li></ul><a class="btn small" href="./#scan">Run a scan</a></div></header>
-<main><section><div class="wrap" style="max-width:980px">
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap" style="max-width:980px">
 <h1 style="color:var(--navy);font-size:34px">Your NamedScan report</h1>
 <p class="scanstatus" id="rep-status">Loading your report...</p>
-<p class="note delivery-note" id="delivery-note">If your order is still being prepared, reports are usually delivered within one business day. Orders placed on weekends may be delayed. Your report will be emailed to you as soon as it is ready.</p>
+<p class="note" id="delivery-note">If your order is still being prepared, reports are usually delivered within one business day.</p>
 <div id="scan-result" hidden></div>
-</div></section></main>
+</div></section>
+</main>
 <footer>
  <div class="wrap row">
-  <div><strong style="color:#fff">NamedScan</strong><br>We work to improve and measure your AI visibility. We do not promise or guarantee rankings or recommendations.</div>
-  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/guides/get-recommended-by-chatgpt/">ChatGPT guide</a><a href="/partners.html">Partner program</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
  </div>
-
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
 </footer>
-<script src="assets/report.js" defer></script>
+<script src="/assets/report.js" defer></script>
 <script defer>
 window.addEventListener("DOMContentLoaded", function () {
   var q = new URLSearchParams(location.search), st = document.getElementById("rep-status");
@@ -35,9 +46,8 @@ window.addEventListener("DOMContentLoaded", function () {
   }).catch(function () { st.className = "scanstatus bad"; st.textContent = "We could not load the report. Please try again."; });
 });
 </script>
-<script src="assets/ref.js" defer></script>
-<script src="js/tracking-config.js" defer></script>
-<script src="js/tracking.js" defer></script>
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
 </body>
 </html>
