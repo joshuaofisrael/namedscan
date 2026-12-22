@@ -1,18 +1,7 @@
 // NamedScan report rendering (on page) and branded PDF (jsPDF, loaded on demand in the browser). No secrets here.
 var NS_API = "https://namedscan-api.joshofisrael.workers.dev";
-var NS_LINKS = { single_report: "https://buy.stripe.com/aFa7sMc2A6c96FF3vWb3q1s", done_for_you: "https://buy.stripe.com/cNicN63w4cAx2ppgiIb3q1r" };
-// checkout link with the buyer's email prefilled (Stripe Payment Links support prefilled_email); ref.js adds any partner code at click time
-function nsBuy(plan, email) {
-  var u = NS_LINKS[plan];
-  if (email && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) u += (u.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
-  var refId = window.nsClientReference ? window.nsClientReference() : (window.NS_REF || window.NS_ADS_REF || "");
-  if (refId) u += (u.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(refId);
-  return u;
-}
-function nsUnlockButtons(email) {
-  return '<div class="cta unlock-cta"><a class="btn" href="' + nsEsc(nsBuy("single_report", email)) + '" data-plan="single_report">Full report $5</a>' +
-    '<a class="btn ghost" href="' + nsEsc(nsBuy("done_for_you", email)) + '" data-plan="done_for_you">Done For You $300 a month</a></div>' +
-    '<p class="note">The $5 report is a one time snapshot of whether ChatGPT names you. Done For You at $300 a month means we make the fixes and rerun the report each month. Your report is emailed to you, usually within one business day. Orders placed on weekends may be delayed.</p>';
+function nsUnlockButtons() {
+  return '<p class="note">NamedScan no longer offers checkout. The free <a href="/guides/">guides</a> and <a href="/tools/">tools</a> remain available. Questions can go through the <a href="/contact/">contact page</a>.</p>';
 }
 function nsLocked(title, rows) {
   var fake = [];
@@ -43,7 +32,7 @@ function nsRenderTeaser(el, r) {
   h.push(nsLocked("Website readiness findings", 3));
   h.push(nsLocked("Prioritized fix list", 3));
   h.push(nsLocked("Branded PDF report to download and share", 1));
-  h.push('<div class="lockover"><div class="lockcard"><strong>Unlock the full report</strong><p>See every question, every competitor, the sources ChatGPT cited, your website findings, and a prioritized fix list, with a branded PDF.</p>' + nsUnlockButtons(r._email) + '</div></div>');
+  h.push('<div class="lockover"><div class="lockcard"><strong>Full reports are no longer sold</strong><p>This older preview layout is kept only so an existing report link can still render.</p>' + nsUnlockButtons() + '</div></div>');
   h.push('</div>');
   h.push('<p class="note">AI answers change often, so this preview is a dated snapshot. We work to improve and measure AI visibility; we do not promise or guarantee rankings or recommendations.</p>');
   h.push('</div>');
@@ -282,7 +271,7 @@ function nsPdfBuild(r) {
   if (shown.length) {
     heading(isFree ? "Top fixes" : "Fix list, in priority order");
     shown.forEach(function (f, k) { para((k + 1) + ". " + f.title + " (" + f.priority + " priority)", 11, NAVY, true); para(f.detail, 10, MUTED, false, 14); y += 4; });
-    if (isFree && fixes.length > 3) para(fixes.length - 3 + " more fixes are included in the full AI visibility report ($5 one time at namedscan.com).", 10, TEAL, true);
+    if (isFree && fixes.length > 3) para(fixes.length - 3 + " more fixes were part of an older report format. NamedScan no longer sells reports.", 10, TEAL, true);
   }
   if (live && r.competitors && r.competitors.length) {
     heading("Businesses named instead");

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>robots.txt for GPTBot, PerplexityBot, ClaudeBot, and AI search | NamedScan</title>
+<meta name="description" content="How to allow or block AI search and training crawlers in robots.txt, including OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, and Google-Extended.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/ai-crawlers-robots-txt/">
+<meta property="og:title" content="robots.txt for GPTBot, PerplexityBot, ClaudeBot, and AI search | NamedScan">
+<meta property="og:description" content="How to allow or block AI search and training crawlers in robots.txt, including OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, and Google-Extended.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/ai-crawlers-robots-txt/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt for AI crawlers: search bots, training bots, and user fetchers", "description": "How to allow or block AI search and training crawlers in robots.txt, including OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, and Google-Extended.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/ai-crawlers-robots-txt/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AI crawlers and robots.txt</p>
+<h1>robots.txt for AI crawlers: search bots, training bots, and user fetchers</h1>
+<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+
+<p class="lede">A robots.txt file is still the documented way to tell most AI companies whether their automatic crawlers may fetch your pages. The mistake is treating every AI user-agent as the same switch. Search crawlers, training crawlers, and user-triggered fetchers are different agents, and the vendors say so in their own docs.</p>
+<nav class="toc"><p><strong>On this page</strong></p><ul class="list">
+<li><a href="#split">The split that matters</a></li>
+<li><a href="#openai">OpenAI</a></li>
+<li><a href="#perplexity">Perplexity</a></li>
+<li><a href="#anthropic">Anthropic</a></li>
+<li><a href="#google">Google</a></li>
+<li><a href="#examples">Worked robots.txt examples</a></li>
+<li><a href="#limits">What robots.txt cannot do</a></li>
+</ul></nav>
+
+<h2 id="split">The split that matters</h2>
+<p>If you want a page to be eligible for an AI search answer, the search crawler has to be allowed to fetch it. If you want to opt out of model training, that is usually a different user-agent. Blocking "all AI" with one wildcard rule can remove you from ChatGPT search while doing nothing useful for Google AI Overviews, which ride on Google Search.</p>
+<p>Paste your live file into the <a href="/tools/robots-schema-checker/">robots and schema checker</a> after you edit it. Then fetch <code>https://yourdomain.com/robots.txt</code> yourself and confirm the host is serving the new file, not a cached copy or an HTML error page.</p>
+
+<h2 id="openai">OpenAI: OAI-SearchBot, GPTBot, ChatGPT-User</h2>
+<p><a href="https://developers.openai.com/api/docs/bots">OpenAI's crawler documentation</a> separates three agents that site owners mix up:</p>
+<ul class="list">
+<li><strong>OAI-SearchBot</strong> surfaces websites in ChatGPT search. OpenAI says sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though they can still appear as navigational links. OpenAI recommends allowing the bot and allowing its <a href="https://openai.com/searchbot.json">published IP ranges</a>. A robots.txt change can take about 24 hours to affect search.</li>
+<li><strong>GPTBot</strong> crawls content that may be used to train OpenAI foundation models. Disallowing GPTBot is a training preference. It is not the ChatGPT search switch.</li>
+<li><strong>ChatGPT-User</strong> may fetch a page because a person asked ChatGPT or a Custom GPT to use it. OpenAI says it is not automatic crawling, it is not what decides search inclusion, and robots.txt may not apply.</li>
+</ul>
+<p>OpenAI's own example is independence: allow OAI-SearchBot and disallow GPTBot if you want search visibility without training use. If both are allowed, OpenAI says it may use one crawl for both purposes.</p>
+<pre>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /</pre>
+
+<h2 id="perplexity">Perplexity: PerplexityBot and Perplexity-User</h2>
+<p><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity's crawler page</a> says PerplexityBot surfaces and links websites in Perplexity search results and is not used to crawl content for AI foundation models. To appear in those results, Perplexity recommends allowing PerplexityBot and permitting its published IPs. Changes can take up to 24 hours.</p>
+<p>Perplexity-User supports user actions. When someone asks a question, it may visit a page and include a link. Perplexity says this fetcher generally ignores robots.txt because a user requested the page. Blocking PerplexityBot is the documented search opt-out. It is not a promise that no user-triggered fetch will ever occur.</p>
+
+<h2 id="anthropic">Anthropic: ClaudeBot, Claude-SearchBot, Claude-User</h2>
+<p><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic's crawler article</a> lists three robots:</p>
+<ul class="list">
+<li><strong>ClaudeBot</strong> collects public web content that could contribute to model training. Restricting it signals that future materials should be excluded from training datasets.</li>
+<li><strong>Claude-SearchBot</strong> navigates the web to improve search result quality. Disabling it prevents indexing for search optimization and may reduce visibility and accuracy in Claude search results.</li>
+<li><strong>Claude-User</strong> supports user questions. Disabling it prevents retrieval in response to a user query and may reduce visibility for user-directed search.</li>
+</ul>
+<p>Anthropic says its bots honor robots.txt and do not bypass CAPTCHAs. It also supports the non-standard <code>Crawl-delay</code> line. Blocking by IP alone may fail, because the crawler then cannot read robots.txt. As of 30 October 2026, Anthropic also describes honoring a machine-readable "no AI training" preference signal, while still respecting robots.txt where ClaudeBot is named.</p>
+<pre>User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /</pre>
+
+<h2 id="google">Google: Googlebot, Google-Extended, and AI Overviews</h2>
+<p>Google AI Overviews and AI Mode are Search features. Google's <a href="https://developers.google.com/search/docs/appearance/ai-features">generative AI guide</a> says those features retrieve pages from the Search index. A page generally needs to be indexed and eligible for a snippet. Googlebot access, not a special AI file, is the crawl path.</p>
+<p><a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a> is a robots.txt product token, not a separate HTTP crawler. Google says it controls whether crawled content may be used to train future Gemini models and for grounding in some Google generative products aside from Search. Google also says Google-Extended does not affect inclusion or ranking in Google Search. To manage grounding in Search generative features such as AI Overviews, Google points publishers to the Search generative AI control in Search Console, not to Google-Extended.</p>
+<pre>User-agent: Google-Extended
+Disallow: /</pre>
+<p>That rule is a training and non-Search grounding choice. It is not an AI Overviews off switch.</p>
+
+<h2 id="examples">Worked robots.txt examples</h2>
+<h3>Want AI search citations, decline training</h3>
+<pre>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</pre>
+<h3>A common accident</h3>
+<pre>User-agent: *
+Disallow: /</pre>
+<p>That blocks every crawler that honors the wildcard, including Googlebot and the AI search bots, unless a more specific group overrides it. Staging sites often ship this file to production by mistake.</p>
+
+<h2 id="limits">What robots.txt cannot do</h2>
+<ul class="list">
+<li>It cannot force a citation. Allowing a crawler only keeps the door open.</li>
+<li>It cannot hide a page that other sites quote. A blocked site can still be mentioned from third-party pages.</li>
+<li>It does not replace a noindex tag, a login wall, or a CDN rule that returns 403 to the bot.</li>
+<li>User-triggered fetchers may ignore it. Read the vendor note before you assume a Disallow stopped a live answer.</li>
+<li>It is not llms.txt. See <a href="/guides/llms-txt/">what llms.txt actually is</a>.</li>
+</ul>
+<p>After the file is right, the next job is the page itself: a stable name, crawlable facts, and markup that matches the text. That is the <a href="/guides/schema-markup-for-ai-search/">schema guide</a> and the <a href="/ai-visibility-check/">brand checklist</a>.</p>
+
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>
