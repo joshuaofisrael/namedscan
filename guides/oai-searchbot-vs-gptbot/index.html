@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OAI-SearchBot vs GPTBot: which robots.txt rule does what | NamedScan</title>
+<meta name="description" content="OAI-SearchBot controls ChatGPT search eligibility. GPTBot is OpenAI's training crawler. The two robots.txt settings are independent, and ChatGPT-User is a third agent.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/oai-searchbot-vs-gptbot/">
+<meta property="og:title" content="OAI-SearchBot vs GPTBot: which robots.txt rule does what | NamedScan">
+<meta property="og:description" content="OAI-SearchBot controls ChatGPT search eligibility. GPTBot is OpenAI's training crawler. The two robots.txt settings are independent, and ChatGPT-User is a third agent.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/oai-searchbot-vs-gptbot/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OAI-SearchBot vs GPTBot: which robots.txt rule does what", "description": "OAI-SearchBot controls ChatGPT search eligibility. GPTBot is OpenAI's training crawler. The two robots.txt settings are independent, and ChatGPT-User is a third agent.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/oai-searchbot-vs-gptbot/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / OAI-SearchBot vs GPTBot</p>
+<h1>OAI-SearchBot vs GPTBot: which robots.txt rule does what</h1>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with OpenAI.</p>
+
+<p class="lede">OpenAI uses more than one user-agent. OAI-SearchBot is the crawler OpenAI documents for ChatGPT search. GPTBot is the crawler OpenAI documents for content that may train foundation models. Blocking one does not do the job of the other. ChatGPT-User is a third agent, used when a person asks ChatGPT to open a page.</p>
+
+<h2>What OpenAI actually documents</h2>
+<p><a href="https://developers.openai.com/api/docs/bots">OpenAI's crawler overview</a> says the OAI-SearchBot and GPTBot settings are independent. Its own example is a site that allows OAI-SearchBot so it can appear in search results, and disallows GPTBot so crawled content should not be used to train foundation models. If a site allows both, OpenAI says it may use one crawl for both purposes.</p>
+<table>
+<thead><tr><th>Agent</th><th>Documented job</th><th>What a Disallow does</th></tr></thead>
+<tbody>
+<tr><td>OAI-SearchBot</td><td>Surfaces websites in ChatGPT search features</td><td>OpenAI says opted-out sites will not be shown in ChatGPT search answers, though they can still appear as navigational links</td></tr>
+<tr><td>GPTBot</td><td>Crawls content that may train OpenAI foundation models</td><td>Signals that the content should not be used for that training. It is not the ChatGPT search switch</td></tr>
+<tr><td>ChatGPT-User</td><td>May fetch a page because a person asked ChatGPT or a Custom GPT to use it</td><td>OpenAI says this is not automatic crawling, it does not decide search inclusion, and robots.txt may not apply</td></tr>
+</tbody>
+</table>
+<p>OpenAI also documents OAI-AdsBot for pages submitted as ChatGPT ads. A site that never submits ads does not need to treat that agent as a search setting.</p>
+
+<h2>The four decisions site owners mix up</h2>
+<ol class="list">
+<li><strong>Stay eligible for ChatGPT search.</strong> Allow OAI-SearchBot, and allow OpenAI's published search crawler IPs at the host or CDN. OpenAI's ChatGPT search help page says placement is not guaranteed even then.</li>
+<li><strong>Leave ChatGPT search answers.</strong> Disallow OAI-SearchBot. OpenAI says the site can still appear as a navigational link.</li>
+<li><strong>Opt out of training use.</strong> Disallow GPTBot. Search eligibility is a separate line.</li>
+<li><strong>Stop a live user fetch.</strong> A ChatGPT-User Disallow may not be honored, because OpenAI says those visits are user initiated. Do not treat that line as a search opt-out.</li>
+</ol>
+
+<h2>robots.txt recipes</h2>
+<h3>Allow search, decline training</h3>
+<pre>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /</pre>
+<h3>Leave both search answers and training</h3>
+<pre>User-agent: OAI-SearchBot
+User-agent: GPTBot
+Disallow: /</pre>
+<p>A named group replaces <code>User-agent: *</code> for that bot. If <code>*</code> already Disallows <code>/account/</code> or a staging folder, copy those lines into the OAI-SearchBot and GPTBot groups. Otherwise a new <code>Allow: /</code> under the bot name reopens those paths for that bot. The <a href="/guides/ai-crawlers-robots-txt/">full crawler guide</a> covers Perplexity, Anthropic, and Google as well.</p>
+
+<h2>Checks that robots.txt cannot see</h2>
+<ul class="list">
+<li>OpenAI publishes IP ranges at <a href="https://openai.com/searchbot.json">openai.com/searchbot.json</a>, <a href="https://openai.com/gptbot.json">gptbot.json</a>, and <a href="https://openai.com/chatgpt-user.json">chatgpt-user.json</a>. Ranges change. Read the files rather than pasting an old list into a firewall.</li>
+<li>OpenAI says a robots.txt change can take about 24 hours to affect ChatGPT search.</li>
+<li>A CDN bot-fight rule can return 403 even when robots.txt allows the crawler. Fetch a public URL and read the status, not only the robots file.</li>
+<li>Allowing OAI-SearchBot does not force a citation or a recommendation. It only keeps the page eligible to be fetched for search.</li>
+</ul>
+<p>Paste the live file into the <a href="/tools/robots-schema-checker/">robots and schema checker</a>. Then open <code>https://yourdomain.com/robots.txt</code> and confirm the host is serving that file.</p>
+
+<h2>How this meets a recommendation check</h2>
+<p>If ChatGPT cannot describe the business even when the prompt includes the exact name, check OAI-SearchBot and the homepage text first. If the branded check works and unbranded customer questions still skip the business, the crawler is probably not the remaining problem. Use the <a href="/guides/get-recommended-by-chatgpt/">recommendation check</a> and keep named, mentioned, and cited as separate marks.</p>
+
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI, Overview of OpenAI Crawlers</a></li>
+<li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI, Searching the web with ChatGPT</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309, Robots Exclusion Protocol</a></li>
+</ul>
+<p>Related: <a href="/chatgpt-seo/">ChatGPT SEO</a>, <a href="/guides/llms-txt/">llms.txt</a>.</p>
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>

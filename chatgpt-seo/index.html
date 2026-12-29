@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT SEO: how ChatGPT search finds a public website", "description": "What ChatGPT SEO means in practice: OAI-SearchBot access, clear public facts, consistent listings, and monthly prompt checks. No placement is guaranteed.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/chatgpt-seo/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT SEO: how ChatGPT search finds a public website", "description": "What ChatGPT SEO means in practice: OAI-SearchBot access, clear public facts, consistent listings, and monthly prompt checks. No placement is guaranteed.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/chatgpt-seo/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,11 +25,13 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / ChatGPT SEO</p>
 <h1>ChatGPT SEO: how ChatGPT search finds a public website</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
 
 <p class="lede">ChatGPT SEO is the work of making a public website easy for ChatGPT search to crawl, understand, and trust. It overlaps with ordinary SEO. The measurement is different: there is no public rank number, so you track whether the brand is named, mentioned, or missing across repeated prompts, and which URLs were cited.</p>
 <h2>How ChatGPT search finds a site</h2>
-<p>When Search is on, ChatGPT looks things up and writes an answer with sources. OpenAI documents OAI-SearchBot as the crawler used to surface websites in ChatGPT search, and says sites that opt out will not be shown in those search answers, though they can still appear as navigational links. GPTBot is the training crawler. The two settings are independent. See <a href="https://developers.openai.com/api/docs/bots">OpenAI's crawler overview</a> and the <a href="/guides/ai-crawlers-robots-txt/">robots.txt guide</a>.</p>
+<p>When Search is on, ChatGPT looks things up and writes an answer with sources. <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI's search help page</a> says ChatGPT may rewrite the question, may use an approximate location, and may show citations. It also says that to make a website eligible for inclusion, the site should allow OAI-SearchBot and allow OpenAI's published searchbot IP addresses. Placement is not guaranteed.</p>
+<p>OpenAI documents OAI-SearchBot as the crawler used to surface websites in ChatGPT search, and says sites that opt out will not be shown in those search answers, though they can still appear as navigational links. GPTBot is the training crawler. The two settings are independent. See <a href="https://developers.openai.com/api/docs/bots">OpenAI's crawler overview</a>, <a href="/guides/oai-searchbot-vs-gptbot/">OAI-SearchBot versus GPTBot</a>, and the <a href="/guides/ai-crawlers-robots-txt/">robots.txt guide</a>.</p>
+<p>ChatGPT-User is a different agent. OpenAI says it may fetch a page because a person asked ChatGPT to use it, that it is not automatic crawling, and that robots.txt may not apply. A ChatGPT-User rule is not the search eligibility switch.</p>
 <h2>A practical sequence</h2>
 <ol class="list">
 <li>Allow OAI-SearchBot in robots.txt, and check that a firewall or CDN is not returning 403 to that crawler.</li>
@@ -44,7 +46,16 @@
 <p>Ask as a customer, without the brand name, in a fresh chat, with Search on. Repeat each prompt about three times. Record named, mentioned, or absent, and the cited domains. Keep a separate branded prompt for phone, URL, and description accuracy. The log format is on <a href="/does-chatgpt-recommend-my-business/">the self-check page</a>.</p>
 <h2>If you hire help</h2>
 <p>Ask for a dated baseline, the exact prompts, the fixes they will make, and a plain statement that they cannot guarantee a recommendation. Treat a ranking guarantee as a warning sign. Nobody outside OpenAI controls the answer.</p>
-<p>Related: <a href="/guides/ai-visibility-vs-seo/">AI visibility and SEO</a>, <a href="/guides/llms-txt/">llms.txt</a>.</p>
+<h2>What not to treat as a ChatGPT ranking factor</h2>
+<p>llms.txt is a proposed markdown map. OpenAI's crawler and search pages do not say the file is required for ChatGPT search. Google says Search ignores llms.txt for ranking and generative features. A blocked OAI-SearchBot, a homepage that never states the brand, or a CDN 403 is a more immediate problem than a missing optional map. See <a href="/guides/llms-txt/">what llms.txt does and does not do</a>.</p>
+<p>Google's guidance for its own generative features is that optimizing for those features is still SEO, and that scaled near-duplicate pages built only to capture query variations violate its spam policies. The same caution applies here: one clear page per real customer question beats a pile of thin prompt pages.</p>
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI, Searching the web with ChatGPT</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google, optimizing for generative AI features on Search</a></li>
+</ul>
+<p>Related: <a href="/guides/ai-visibility-vs-seo/">AI visibility and SEO</a>, <a href="/guides/get-recommended-by-chatgpt/">ChatGPT recommendation check</a>.</p>
 
 </div></section>
 </main>

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Does ChatGPT recommend my business?", "description": "Ask ChatGPT as a customer, without the business name, repeat the prompts, and log named, mentioned, or absent. Keep a branded accuracy check separate.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/does-chatgpt-recommend-my-business/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Does ChatGPT recommend my business?", "description": "Ask ChatGPT as a customer, without the business name, repeat the prompts, and log named, mentioned, or absent. Keep a branded accuracy check separate.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/does-chatgpt-recommend-my-business/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,7 +25,7 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / Does ChatGPT recommend my business?</p>
 <h1>Does ChatGPT recommend my business?</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
 
 <p class="lede">Only a live answer can show you, and the next answer can differ. Ask as a customer: do not type the business name, start a fresh chat, put the city in the question, and turn Search on. Repeat each discovery prompt about three times. Keep a separate branded question for phone, website, and description. Then read the log as named consistently, named sometimes, or not at all.</p>
 <h2>Discovery prompts</h2>
@@ -53,8 +53,12 @@ Branded facts matched the website: yes / no</pre>
 <p><strong>Named sometimes</strong> means the runs disagreed. Look at the prompt that missed, and at the sources on the runs that named someone else.</p>
 <p><strong>Not at all</strong> means the discovery runs skipped the business. If the branded check also failed, inspect robots.txt and the homepage text first. If the branded check succeeded, the name is findable and the open questions still did not choose it.</p>
 <h2>What OpenAI documents</h2>
-<p>OpenAI says ChatGPT search may rewrite a question, may use an approximate location, and may show citations. Placement is not guaranteed. Sites that block OAI-SearchBot are not shown in ChatGPT search answers. Allowing the crawler does not guarantee a recommendation. Sources: <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">Searching the web with ChatGPT</a> and <a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a>.</p>
-<p>The longer fix list is in <a href="/guides/get-recommended-by-chatgpt/">the ChatGPT recommendation guide</a>.</p>
+<p>OpenAI says ChatGPT search may rewrite a question, may use an approximate location, and may show citations. Placement is not guaranteed. Sites that block OAI-SearchBot are not shown in ChatGPT search answers. Allowing the crawler does not guarantee a recommendation. OpenAI also says Memory, if it is on, can change the rewritten query, which is another reason to use a fresh chat. Sources: <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">Searching the web with ChatGPT</a> and <a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a>.</p>
+<h2>If the branded check fails</h2>
+<p>Open robots.txt and look for a Disallow on OAI-SearchBot or on <code>User-agent: *</code>. Then fetch the homepage and confirm the host is not returning 403 to the crawler. GPTBot is a separate training choice. See <a href="/guides/oai-searchbot-vs-gptbot/">OAI-SearchBot versus GPTBot</a>. If crawl access is open, read the homepage as text: the public name, city, phone, and service should be visible without opening an image.</p>
+<h2>If the branded check works and discovery does not</h2>
+<p>The name is findable. The open questions still chose someone else. Open the cited pages on those discovery runs. They are often a directory, a review site, or a competitor page that stated the job more clearly. Correct listings you control. Do not invent reviews. Repeat the same discovery prompts later. One sitting is a reading, not a permanent miss.</p>
+<p>The longer prompt set is in <a href="/guides/get-recommended-by-chatgpt/">the ChatGPT recommendation guide</a>.</p>
 
 </div></section>
 </main>

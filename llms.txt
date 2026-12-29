@@ -8,6 +8,7 @@ Contact: joshuaofisrael@gmail.com
 
 - [How answer engines cite sources](https://namedscan.com/guides/how-answer-engines-cite-sources/)
 - [robots.txt for AI crawlers](https://namedscan.com/guides/ai-crawlers-robots-txt/)
+- [OAI-SearchBot vs GPTBot](https://namedscan.com/guides/oai-searchbot-vs-gptbot/)
 - [llms.txt: reality and hype](https://namedscan.com/guides/llms-txt/)
 - [Organization, FAQ, and Product schema](https://namedscan.com/guides/schema-markup-for-ai-search/)
 - [Brand-name confusion in AI answers](https://namedscan.com/guides/brand-name-confusion-in-ai-answers/)

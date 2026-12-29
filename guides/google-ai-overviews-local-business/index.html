@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/img/google-ai-overviews-local.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google AI Overviews for local businesses", "description": "How Google AI Overviews use the Search index, Business Profile facts, and Search Console controls, and what local businesses can actually change.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/google-ai-overviews-local-business/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google AI Overviews for local businesses", "description": "How Google AI Overviews use the Search index, Business Profile facts, and Search Console controls, and what local businesses can actually change.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/google-ai-overviews-local-business/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,13 +25,13 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Google AI Overviews</p>
 <h1>Google AI Overviews for local businesses</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
 <figure class="page-photo"><img src="/assets/img/google-ai-overviews-local.jpg" width="1200" height="675" alt="Smartphone showing an abstract local AI answer card in front of a storefront" loading="eager" decoding="async"><figcaption>A local answer card on a phone. Google decides when an Overview appears.</figcaption></figure>
 
 <p class="lede">Google AI Overviews are a Search feature. Google says they retrieve pages from the Search index and show supporting links. A local business cannot buy a slot. It can make the pages and the Business Profile clear enough to be retrieved, and it can use the controls Google documents.</p>
 <h2>Eligibility is ordinary Search eligibility</h2>
-<p>Google's generative AI guide says a page must be indexed and eligible to be shown with a snippet. The site also needs to be included in Search generative AI features in Search Console. Meeting those conditions does not guarantee that an Overview will appear or that a given business will be cited.</p>
-<p>Google-Extended does not control AI Overviews. Google describes Google-Extended as a training and non-Search grounding token. For Search generative features, Google points publishers to the Search Console control. Details are in the <a href="/guides/ai-crawlers-robots-txt/#google">crawler guide</a>.</p>
+<p><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google's guide to generative AI features on Search</a> says a page must be indexed and eligible to be shown with a snippet. The site also needs to be included in Search generative AI features in Search Console. Meeting those conditions does not guarantee that an Overview will appear or that a given business will be cited. Google says those features use retrieval-augmented generation against the Search index, plus query fan-out into related searches. Supporting links are covered in <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality">Google's attribution and factuality note</a>.</p>
+<p>Google-Extended does not control AI Overviews. <a href="https://developers.google.com/crawling/docs/google-extended">Google's Google-Extended documentation</a> describes a robots.txt product token for training and for grounding in some Google generative products aside from Search. Google says the token does not affect inclusion or ranking in Google Search. To manage grounding in Search generative features such as AI Overviews and AI Mode, Google points publishers to the Search generative AI control in Search Console. See <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls">Google's generative AI controls</a> and the <a href="/guides/ai-crawlers-robots-txt/#google">crawler guide</a>.</p>
 <h2>Local facts Google can already use</h2>
 <p>Where it is relevant, Google says generative responses can include local business information, and that Google Business Profiles help those details appear in AI responses and other Search results. Keep categories, services, hours, and the website URL current. Put the same facts in HTML on the site. A profile that disagrees with the homepage gives the system two versions of the business.</p>
 <h2>On-site work that still matters</h2>
@@ -44,7 +44,14 @@
 <p>Google also says structured data is not required for generative AI search. LocalBusiness markup remains useful for ordinary rich results when it matches the page. See <a href="/guides/schema-markup-for-ai-search/">schema markup</a>.</p>
 <h2>How to check</h2>
 <p>Search Console can show performance for AI experiences such as AI Overviews and AI Mode. Pair that with a monthly prompt check in your city. Ask the customer question, note whether the business is named, and open the supporting links. A Maps ranking does not by itself mean an Overview will name the business.</p>
-<p>Google also warns against scaled pages built only to capture fan-out queries. Write the page a customer would actually use.</p>
+<p>Google also warns against scaled pages built only to capture fan-out queries. Write the page a customer would actually use. Google says llms.txt and other special AI files are not needed for Search, including generative features, and that structured data is not required for those features either.</p>
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google, optimizing for generative AI features on Search</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality">Google, attribution and factuality in Search generative AI</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls">Google, generative AI content controls</a></li>
+<li><a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a></li>
+</ul>
 
 </div></section>
 </main>
