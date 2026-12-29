@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt for AI crawlers: search bots, training bots, and user fetchers", "description": "How to allow or block AI search and training crawlers in robots.txt, including OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, and Google-Extended.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/ai-crawlers-robots-txt/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "robots.txt for AI crawlers: search bots, training bots, and user fetchers", "description": "How to allow or block AI search and training crawlers in robots.txt, including OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, and Google-Extended.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/ai-crawlers-robots-txt/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,7 +25,7 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AI crawlers and robots.txt</p>
 <h1>robots.txt for AI crawlers: search bots, training bots, and user fetchers</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
 
 <p class="lede">A robots.txt file is still the documented way to tell most AI companies whether their automatic crawlers may fetch your pages. The mistake is treating every AI user-agent as the same switch. Search crawlers, training crawlers, and user-triggered fetchers are different agents, and the vendors say so in their own docs.</p>
 <nav class="toc"><p><strong>On this page</strong></p><ul class="list">
@@ -35,6 +35,7 @@
 <li><a href="#anthropic">Anthropic</a></li>
 <li><a href="#google">Google</a></li>
 <li><a href="#examples">Worked robots.txt examples</a></li>
+<li><a href="#groups">How a named group replaces *</a></li>
 <li><a href="#limits">What robots.txt cannot do</a></li>
 </ul></nav>
 
@@ -49,7 +50,7 @@
 <li><strong>GPTBot</strong> crawls content that may be used to train OpenAI foundation models. Disallowing GPTBot is a training preference. It is not the ChatGPT search switch.</li>
 <li><strong>ChatGPT-User</strong> may fetch a page because a person asked ChatGPT or a Custom GPT to use it. OpenAI says it is not automatic crawling, it is not what decides search inclusion, and robots.txt may not apply.</li>
 </ul>
-<p>OpenAI's own example is independence: allow OAI-SearchBot and disallow GPTBot if you want search visibility without training use. If both are allowed, OpenAI says it may use one crawl for both purposes.</p>
+<p>OpenAI's own example is independence: allow OAI-SearchBot and disallow GPTBot if you want search visibility without training use. If both are allowed, OpenAI says it may use one crawl for both purposes. OpenAI also publishes IP ranges for each bot, including <a href="https://openai.com/searchbot.json">searchbot.json</a> and <a href="https://openai.com/gptbot.json">gptbot.json</a>. A robots.txt Allow does not help if a firewall or CDN returns 403 to those addresses. The dedicated comparison is <a href="/guides/oai-searchbot-vs-gptbot/">OAI-SearchBot versus GPTBot</a>.</p>
 <pre>User-agent: OAI-SearchBot
 Allow: /
 
@@ -75,11 +76,19 @@ User-agent: Claude-SearchBot
 Allow: /</pre>
 
 <h2 id="google">Google: Googlebot, Google-Extended, and AI Overviews</h2>
-<p>Google AI Overviews and AI Mode are Search features. Google's <a href="https://developers.google.com/search/docs/appearance/ai-features">generative AI guide</a> says those features retrieve pages from the Search index. A page generally needs to be indexed and eligible for a snippet. Googlebot access, not a special AI file, is the crawl path.</p>
+<p>Google AI Overviews and AI Mode are Search features. Google's <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guide to generative AI features on Search</a> says those features retrieve pages from the Search index. A page generally needs to be indexed and eligible for a snippet. Googlebot access, not a special AI file, is the crawl path. The older Search Central URL <code>/search/docs/appearance/ai-features</code> now redirects to that guide.</p>
 <p><a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a> is a robots.txt product token, not a separate HTTP crawler. Google says it controls whether crawled content may be used to train future Gemini models and for grounding in some Google generative products aside from Search. Google also says Google-Extended does not affect inclusion or ranking in Google Search. To manage grounding in Search generative features such as AI Overviews, Google points publishers to the Search generative AI control in Search Console, not to Google-Extended.</p>
 <pre>User-agent: Google-Extended
 Disallow: /</pre>
 <p>That rule is a training and non-Search grounding choice. It is not an AI Overviews off switch.</p>
+
+<h2 id="groups">How a named group replaces *</h2>
+<p>Robots.txt is read by group. Google's robots.txt documentation and the Robots Exclusion Protocol treat a group that names a crawler as more specific than <code>User-agent: *</code>. The two groups are not merged. If OAI-SearchBot has its own group, it follows that group and ignores the <code>*</code> rules.</p>
+<p>That creates a common accident. A site Disallows <code>/account/</code> under <code>*</code>, then adds:</p>
+<pre>User-agent: OAI-SearchBot
+Allow: /</pre>
+<p>OAI-SearchBot can now fetch <code>/account/</code>, because its named group never repeated the private-path rule. Copy every Disallow you still need into each named group. The <a href="/tools/robots-schema-checker/">robots checker</a> reports which group matched, so you can see when a named Allow overrode a wildcard Disallow.</p>
+<p>The same rule explains the homepage warning. If <code>*</code> is <code>Disallow: /</code> and Googlebot has a separate Allow group, Google Search can keep crawling while ChatGPT search cannot.</p>
 
 <h2 id="examples">Worked robots.txt examples</h2>
 <h3>Want AI search citations, decline training</h3>
@@ -119,6 +128,16 @@ Disallow: /</pre>
 <li>It is not llms.txt. See <a href="/guides/llms-txt/">what llms.txt actually is</a>.</li>
 </ul>
 <p>After the file is right, the next job is the page itself: a stable name, crawlable facts, and markup that matches the text. That is the <a href="/guides/schema-markup-for-ai-search/">schema guide</a> and the <a href="/ai-visibility-check/">brand checklist</a>.</p>
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a></li>
+<li><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity crawlers</a></li>
+<li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic crawlers</a></li>
+<li><a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls">Google generative AI controls</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google generative AI features on Search</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309, Robots Exclusion Protocol</a></li>
+</ul>
 
 </div></section>
 </main>

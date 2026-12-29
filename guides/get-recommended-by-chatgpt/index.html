@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to check whether ChatGPT recommends a business", "description": "A practical ChatGPT search check: four customer prompts, a named/mentioned/absent log, and the site fixes those answers point to.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/guides/get-recommended-by-chatgpt/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to check whether ChatGPT recommends a business", "description": "A practical ChatGPT search check: four customer prompts, a named/mentioned/absent log, and the site fixes those answers point to.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan"}, "publisher": {"@type": "Organization", "name": "NamedScan"}, "mainEntityOfPage": "https://namedscan.com/guides/get-recommended-by-chatgpt/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,9 +25,12 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / ChatGPT recommendation check</p>
 <h1>How to check whether ChatGPT recommends a business</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with OpenAI or the other vendors named here.</p>
 
-<p class="lede">There is no setting that adds a business to ChatGPT. There is a check you can run in one sitting: ask the questions a customer would ask, with Search on, and write down whether the business is named, only mentioned, or absent. Then fix the public pages those answers relied on. OpenAI says placement in search results is not guaranteed.</p>
+<p class="lede">There is no setting that adds a business to ChatGPT. There is a check you can run in one sitting: ask the questions a customer would ask, with Search on, and write down whether the business is named, only mentioned, or absent. Then fix the public pages those answers relied on. OpenAI says ChatGPT ranks search results using multiple factors and that placement is not guaranteed.</p>
+<h2>What OpenAI says ChatGPT search does</h2>
+<p><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI's ChatGPT search help page</a> says ChatGPT may search the web automatically when a question would benefit from current information. Search answers may include citations. ChatGPT sometimes partners with other search providers, rewrites the question into one or more targeted queries, and may use an approximate location from the IP address. Memory, if it is on, can also change the rewritten query. That is why a signed-out window and a city in the prompt matter for a local check.</p>
+<p>The same help page says that to make a website eligible for inclusion, the site should allow OAI-SearchBot and allow traffic from OpenAI's published searchbot IP addresses. Eligibility is not a recommendation. <a href="https://developers.openai.com/api/docs/bots">OpenAI's crawler documentation</a> separates OAI-SearchBot from GPTBot, the training crawler. The comparison is on <a href="/guides/oai-searchbot-vs-gptbot/">OAI-SearchBot versus GPTBot</a>.</p>
 <h2>Set up the check</h2>
 <ol class="list">
 <li>Open <a href="https://chatgpt.com/">chatgpt.com</a>. A signed-out window avoids saved memories that can change the rewritten query.</li>
@@ -64,8 +67,17 @@ Homepage states name, city, phone, and service in text: yes or no</pre>
 <p>The longer crawler rules are in <a href="/guides/ai-crawlers-robots-txt/">robots.txt for AI crawlers</a>. A repeatable branded-versus-discovery method is on <a href="/does-chatgpt-recommend-my-business/">does ChatGPT recommend my business</a>.</p>
 <h2>What to fix next</h2>
 <p>If prompt 4 cannot find the business, start with crawl access and the words on the homepage. If prompt 4 is accurate and prompts 1 to 3 are not, compare the businesses that were named and the directories those answers cited. Correct listings you control. Do not invent reviews. Recheck after about a day if you changed robots.txt, because OpenAI says a robots.txt update can take about 24 hours to affect search.</p>
+<h2>Why one screenshot is a weak baseline</h2>
+<p>Outside measurements keep finding that local answers move. <a href="https://growthrankers.com/insights/ai-visibility-index/">Growth Rankers</a> asked the same local questions twice in Greenville, North Carolina, on 7 October 2026. Run-to-run overlap averaged about 53% for ChatGPT, about 34% for Gemini, and about 78% for Perplexity. They call the sample directional: one city, one day, two runs. <a href="https://www.aisyndicate.com/research/ai-local-report-october-2026/">AI Syndicate Research</a> found that AI assistants changed their #1 local business in 52% of 245 US markets measured in both September and October 2026. NamedScan did not run either study. Both are reasons to repeat the log, not reasons to treat one chat as a ranking.</p>
 <h2>Limits</h2>
-<p>One chat is one reading. Answers change. A Maps rank does not by itself mean ChatGPT will recommend the business. The October 2026 note on this site summarizes outside measurements of that movement: <a href="/news/ai-local-recommendations-change-october-2026/">AI local picks changed in about half of measured markets in one month</a>.</p>
+<p>One chat is one reading. Answers change. A Maps rank does not by itself mean ChatGPT will recommend the business. Open the cited pages. If the cited page does not contain the phone number or service the answer used, the citation is weak even if the brand was named. The October 2026 note on this site summarizes those outside measurements: <a href="/news/ai-local-recommendations-change-october-2026/">AI local picks changed in about half of measured markets in one month</a>.</p>
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://help.openai.com/en/articles/9237897-chatgpt-search">OpenAI, Searching the web with ChatGPT</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a></li>
+<li><a href="https://growthrankers.com/insights/ai-visibility-index/">Growth Rankers AI Visibility Index, 7 October 2026</a></li>
+<li><a href="https://www.aisyndicate.com/research/ai-local-report-october-2026/">AI Syndicate Research, AI Local Report, October 2026</a></li>
+</ul>
 
 </div></section>
 </main>

@@ -5,7 +5,7 @@ Static reference site on AI search visibility. Hosted as a static site at https:
 The homepage, navigation, guides, and free tools are the main site. There is no checkout. Visitors who want further information on AI SEO can use `/contact/`.
 
 * `index.html` home
-* `guides/` evergreen guides
+* `guides/` evergreen guides, including `guides/oai-searchbot-vs-gptbot/`
 * `tools/` and `ai-visibility-check/` free client-side tools
 * `about.html`, `editorial/`, `privacy.html`, `contact/`
 * `js/tracking-config.js` and `js/tracking.js` GA4

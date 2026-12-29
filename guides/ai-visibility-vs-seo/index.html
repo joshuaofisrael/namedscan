@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://namedscan.com/assets/img/ai-visibility-vs-seo.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI visibility and classic SEO", "description": "How classic SEO and AI answer visibility overlap, where crawler rules differ, and how to measure named, mentioned, and absent answers.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/ai-visibility-vs-seo/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI visibility and classic SEO", "description": "How classic SEO and AI answer visibility overlap, where crawler rules differ, and how to measure named, mentioned, and absent answers.", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/ai-visibility-vs-seo/"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
@@ -25,19 +25,33 @@
 <section><div class="wrap legal">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AI visibility vs SEO</p>
 <h1>AI visibility and classic SEO</h1>
-<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+<p class="meta">Updated 29 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
 <figure class="page-photo"><img src="/assets/img/ai-visibility-vs-seo.jpg" width="1200" height="675" alt="Laptop on a desk showing local search-style results beside a storefront window" loading="eager" decoding="async"><figcaption>A search-style results view beside a storefront. The article text carries the technical detail.</figcaption></figure>
 
 <p class="lede">SEO still decides whether a page can be found, indexed, and understood. AI visibility asks a later question: when an answer engine writes a reply, does it name the brand, cite a URL, or skip both? The foundations overlap. The scoreboard does not.</p>
 <h2>What does not change</h2>
-<p>A page that Google cannot crawl is a poor candidate for AI Overviews, because Google says those features retrieve from the Search index. A page with no clear statement of what the organization does is a poor candidate for any engine. Titles, internal links, canonical URLs, and useful original pages still matter. Google's own guidance is that optimizing for generative AI search is still SEO.</p>
+<p>A page that Google cannot crawl is a poor candidate for AI Overviews, because Google says those features retrieve from the Search index. A page with no clear statement of what the organization does is a poor candidate for any engine. Titles, internal links, canonical URLs, and useful original pages still matter. <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google's generative AI guide</a> says optimizing for generative AI search is still SEO, and that terms such as AEO or GEO do not create a separate Google ranking system.</p>
+<p>Google also lists things site owners can ignore for Google Search: llms.txt and other special AI files, chunking content just for models, rewriting pages only for AI systems, seeking inauthentic mentions, and overfocusing on structured data. Structured data is still useful for ordinary rich results when it matches the page. It is not a citation switch.</p>
 <h2>What the measurement changes</h2>
 <p>Classic SEO watches rankings, impressions, and clicks. An answer engine often returns one paragraph and a handful of links. The practical log is named, mentioned, or absent, plus the cited URLs. There is no public rank number inside ChatGPT or Perplexity. Repeat the prompt. One answer is a reading, not a position.</p>
 <h2>Where the crawler list grows</h2>
 <p>Googlebot is no longer the only agent that matters. ChatGPT search depends on OAI-SearchBot. Perplexity documents PerplexityBot. Claude search depends on Claude-SearchBot. Training crawlers such as GPTBot and ClaudeBot are a separate policy choice. A site can rank on Google and still be absent from ChatGPT search if OAI-SearchBot is blocked. The <a href="/guides/ai-crawlers-robots-txt/">robots.txt guide</a> has the vendor distinctions.</p>
 <h2>A split of effort</h2>
 <p>Keep the SEO work that makes pages indexable and specific. Add a monthly prompt check on the assistants your audience actually uses. Fix the page or listing those answers relied on. Do not create a near-duplicate article for every prompt variation. Google treats scaled, unoriginal pages as spam, and answer engines still need a page worth citing.</p>
-<p>Related: <a href="/guides/how-answer-engines-cite-sources/">how citations work</a>, <a href="/chatgpt-seo/">ChatGPT SEO</a>.</p>
+<h2>A practical monthly split</h2>
+<ol class="list">
+<li>Keep Search Console for Google: indexing, queries, and the generative AI performance views Google documents.</li>
+<li>Keep a prompt log for ChatGPT, Perplexity, and Claude: named, mentioned, absent, and cited URLs.</li>
+<li>Fix the page or listing those sources actually used. Do not add a new URL for every wording of the same question.</li>
+<li>Recheck crawler access after any robots.txt or CDN change. ChatGPT search depends on OAI-SearchBot. Google AI Overviews depend on Googlebot and the Search index.</li>
+</ol>
+<p>Related: <a href="/guides/how-answer-engines-cite-sources/">how citations work</a>, <a href="/chatgpt-seo/">ChatGPT SEO</a>, <a href="/guides/google-ai-overviews-local-business/">AI Overviews for local businesses</a>.</p>
+<h2>Primary sources</h2>
+<ul class="list">
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google, optimizing for generative AI features on Search</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI crawlers</a></li>
+<li><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity crawlers</a></li>
+</ul>
 
 </div></section>
 </main>

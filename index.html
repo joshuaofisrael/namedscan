@@ -42,6 +42,7 @@
 <div class="guide-grid">
 <a class="card" href="/guides/how-answer-engines-cite-sources/"><p class="kicker">Citations</p><h3>How answer engines choose sources</h3><p>Retrieval, grounding, and why a mention is not the same as a linked citation.</p></a>
 <a class="card" href="/guides/ai-crawlers-robots-txt/"><p class="kicker">Access</p><h3>robots.txt for AI crawlers</h3><p>OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Claude-SearchBot, and Google-Extended, with the vendor distinctions intact.</p></a>
+<a class="card" href="/guides/oai-searchbot-vs-gptbot/"><p class="kicker">OpenAI</p><h3>OAI-SearchBot vs GPTBot</h3><p>ChatGPT search eligibility and model-training opt-out are separate robots.txt settings.</p></a>
 <a class="card" href="/guides/llms-txt/"><p class="kicker">Hype check</p><h3>What llms.txt does and does not do</h3><p>A proposed markdown map, not a robots replacement and not a Google ranking file.</p></a>
 <a class="card" href="/guides/schema-markup-for-ai-search/"><p class="kicker">Markup</p><h3>Organization, FAQ, and Product schema</h3><p>JSON-LD that matches the page, with examples you can paste and then edit.</p></a>
 <a class="card" href="/guides/brand-name-confusion-in-ai-answers/"><p class="kicker">Entities</p><h3>Fixing brand-name confusion</h3><p>When two companies share a name, assistants guess. Stable facts and sameAs links reduce the guesswork.</p></a>
@@ -58,7 +59,7 @@
 </div></section>
 <section><div class="wrap legal">
 <h2>How to use the library</h2>
-<p>Read the crawler guide before you edit robots.txt. A single <code>User-agent: *</code> block can hide a site from ChatGPT search even when Google still ranks it. Read the llms.txt page before you treat that file as a visibility switch. Google Search has said it does not use llms.txt for ranking or generative features.</p>
+<p>Read the crawler guide before you edit robots.txt. A <code>User-agent: *</code> group with <code>Disallow: /</code> blocks every crawler that has no more specific group, including OAI-SearchBot. If Googlebot still has its own Allow group, Google can keep ranking the site while ChatGPT search cannot fetch it. A named group such as <code>User-agent: OAI-SearchBot</code> also replaces the <code>*</code> group for that bot, so private-path Disallow lines have to be repeated. Read the llms.txt page before you treat that file as a visibility switch. Google Search has said it does not use llms.txt for ranking or generative features.</p>
 <p>Then check the brand itself. Assistants retrieve pages. If the homepage never states the legal name, the category, or the official URL, a directory with a similar name can win the citation. The <a href="/guides/brand-mentions-vs-ai-recommendations/">mentions versus recommendations</a> guide separates those outcomes.</p>
 <p>NamedScan does not query live assistants on your behalf, and it does not sell placement. For how pages are sourced and corrected, see the <a href="/editorial/">editorial policy</a>.</p>
 </div></section>
