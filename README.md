@@ -1,17 +1,24 @@
-# NamedScan
+# Which AI (namedscan.com)
 
-Static marketing site for NamedScan, an AI visibility report product.
-Hosted free on GitHub Pages from the `main` branch root at https://namedscan.com (CNAME file). No build step.
+Static consumer reference site: one lookup page per popular AI tool covering free tier limits, privacy settings, and training opt out, cited to official vendor help pages.
 
-Backend: Cloudflare Worker `namedscan-api` (source in the private workspace, not in this repo). The site only calls https://namedscan-api.joshofisrael.workers.dev; no API keys live in this repo.
+Hosted from the `main` branch root at https://namedscan.com (CNAME). No build step required for deploy. Optional generator:
 
-* `index.html` home (hero, how it works, sample report, pricing, hidden results, FAQ, lead form)
-* `privacy.html` privacy policy
-* `assets/` CSS, JS, favicon
-* `data/results.json` controls the Results section. It stays hidden unless `verified` is `true` and `items` holds real, evidenced numbers. Never add example or projected figures.
+```bash
+python3 scripts/build_which_ai.py
+```
 
-Scan form: `assets/scanform.js` posts to the API; `assets/report.js` renders the report and builds the PDF in the browser (jsPDF, MIT, vendored in `assets/vendor`). `thanks.html` is the Stripe success page (access key + first report), `report.html` opens private report links.
+Brand in the UI is **Which AI**. Legal entity is Joshua Israel Ventures LLC. Domain remains namedscan.com.
 
-Copy rules: no hyphens or dashes in visible copy; never promise or guarantee rankings. Current scans use ChatGPT with live web search only. The audience is small businesses.
+## Rules
 
-Custom domain: namedscan.com (Namecheap DNS: A records to GitHub Pages, www CNAME to joshuaofisrael.github.io).
+* Never invent numeric limits. If a vendor does not publish a number, say so and cite the page.
+* No B2B or service selling.
+* Leave `js/tracking-config.js`, `js/tracking.js`, and Cloudflare beacon tags alone unless analytics work is requested.
+* Ranking URLs that still earn impressions stay live; other retired paths use redirect stubs listed in `REDIRECTS.md`.
+
+## Key paths
+
+* `/` and `/ai/` — lookup hub
+* `/ai/{tool}/` — ChatGPT, Gemini, Claude, Copilot, Perplexity, Grok, Midjourney
+* Ranking guides kept: `/guides/get-recommended-by-chatgpt/`, `/does-chatgpt-recommend-my-business/`, `/chatgpt-seo/`, `/guides/ai-visibility-vs-seo/`
