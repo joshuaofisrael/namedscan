@@ -132,3 +132,22 @@ footer .copy p{margin:0}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .legal pre{white-space:pre-wrap;word-wrap:break-word;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
 .toc{margin-top:0}
+/* Which AI lookup layout */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:8px}
+.guide-grid .card,.tool-card{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+.guide-grid .card:hover,.tool-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal2)}
+.byline{color:var(--muted);font-size:14px;font-weight:600;margin:0 0 12px}
+.lead-inline{font-size:18px;color:var(--muted);max-width:720px}
+.answer{background:#eef9f7;border-left:5px solid var(--teal);padding:14px 18px;border-radius:10px;margin:18px 0}
+.answer p{margin:0;color:var(--ink)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.crumbs li+li:before{content:">";margin-right:.35rem;color:var(--muted)}
+.prose-tool ul{color:var(--muted)}
+.prose-tool h2{margin-top:36px}
+.sources-list{padding-left:20px}
+.sources-list a{word-break:break-word}
+.tool-links{columns:2;column-gap:2rem}
+@media (max-width:560px){.tool-links{columns:1}}
+.note{font-size:14px;color:var(--muted)}
+footer .copy{color:#e6edf5}
