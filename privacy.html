@@ -15,14 +15,14 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://namedscan.com/#organization","name":"NamedScan","url":"https://namedscan.com/","email":"joshuaofisrael@gmail.com","brand":{"@type":"Brand","@id":"https://namedscan.com/#brand","name":"NamedScan","url":"https://namedscan.com/","logo":"https://namedscan.com/assets/favicon.svg"}},{"@type":"WebSite","@id":"https://namedscan.com/#website","url":"https://namedscan.com/","name":"NamedScan","publisher":{"@id":"https://namedscan.com/#organization"}},{"@type":"WebPage","@id":"https://namedscan.com/privacy.html#webpage","url":"https://namedscan.com/privacy.html","name":"Privacy policy | NamedScan","description":"How NamedScan handles your information.","isPartOf":{"@id":"https://namedscan.com/#website"},"publisher":{"@id":"https://namedscan.com/#organization"},"datePublished":"2026-09-30","dateModified":"2026-10-12"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://namedscan.com/#organization","name":"NamedScan","url":"https://namedscan.com/","email":"joshuaofisrael@gmail.com","brand":{"@type":"Brand","@id":"https://namedscan.com/#brand","name":"NamedScan","url":"https://namedscan.com/","logo":"https://namedscan.com/assets/favicon.svg"}},{"@type":"WebSite","@id":"https://namedscan.com/#website","url":"https://namedscan.com/","name":"NamedScan","publisher":{"@id":"https://namedscan.com/#organization"}},{"@type":"WebPage","@id":"https://namedscan.com/privacy.html#webpage","url":"https://namedscan.com/privacy.html","name":"Privacy policy | NamedScan","description":"How NamedScan handles your information.","isPartOf":{"@id":"https://namedscan.com/#website"},"publisher":{"@id":"https://namedscan.com/#organization"},"datePublished":"2026-09-30","dateModified":"2027-01-01"}]}
 </script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="logo" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/ai-visibility-check/">Free check</a></li><li><a href="/about.html">About</a></li></ul><a class="btn small" href="./#scan">Free preview</a></div></header>
 <main><section><div class="wrap legal">
 <h1>Privacy policy</h1>
-<p class="note">Effective 30 September 2026, updated 23 October 2026</p>
+<p class="note">Effective 30 September 2026, updated 1 January 2027</p>
 <p>This policy explains what information Joshua Israel Ventures LLC ("we", "us") collects through namedscan.com and the NamedScan service, and how we use it. NamedScan is a brand of Joshua Israel Ventures LLC.</p>
 <h2>Who is responsible for your information</h2>
 <p>Joshua Israel Ventures LLC is the data controller, meaning the business responsible for your personal information. Contact: <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a>.</p>
@@ -32,16 +32,16 @@
 <p>If you have a paid plan and enter your email and access key on the scan form, we check them against our records. Your browser saves your email and access key in its local storage (namedscan_sub) so you do not need to retype them.</p>
 <h2>Information we collect when running a scan</h2>
 <p>To build your preview or report, we read your public website (homepage, robots.txt, llms.txt, and sitemap) and send customer style questions that describe your business type and location to OpenAI's API, which answers with live web search. We do not send your personal contact details to OpenAI, and we send these requests with OpenAI's storage setting turned off. Scan results are cached for 24 hours so repeat scans of the same business are fast. Paid reports are stored with your email so you can open them from your private link.</p>
-<h2>Stripe checkout</h2>
-<p>Payments are handled by Stripe on Stripe's checkout pages. Stripe collects your card and billing details under its own <a href="https://stripe.com/privacy" rel="noopener" target="_blank">privacy policy</a>. We never see or store full card numbers. From Stripe we receive your email address, the business name, website, city and state, and business type you enter at checkout, the plan you bought, the amount paid, Stripe's customer, subscription, checkout and invoice ids, and the partner code from your visit, if there is one. We use this to create your access key, run and deliver your report, manage your subscription, and pay partner commissions.</p>
+<h2>Quote requests</h2>
+<p>NamedScan does not take payment on this site. If you use the quote request form, your name, email address, what you want, details or notes, and your confirmation that the submission is a quote request are sent through FormSubmit (formsubmit.co) so we can reply by email with a price quote and handle payment manually by invoice. We do not collect card numbers on this site.</p>
 <h2>Contact form</h2>
-<p>If you use the contact form on our contact page, your name, email address and message are sent through FormSubmit (formsubmit.co) to our email inbox, joshuaofisrael@gmail.com, so we can reply to you.</p>
+<p>If you use the contact form on our contact page, your name, email address and message are sent through FormSubmit (formsubmit.co) to our email inbox so we can reply to you.</p>
 <h2>Emails</h2>
-<p>We email your report link, the report PDF, and your access key (for monthly plans) to the email address you gave at checkout, and we reply to emails you send us. These emails are sent from joshuaofisrael@gmail.com using Google's Gmail. If you contact us or apply to the partner program, we keep the emails you send.</p>
+<p>We reply to quote requests and other emails you send us from joshuaofisrael@gmail.com using Google's Gmail. If we prepare a report or quoted plan for you, we may email your report link, PDF, or access key to the address you gave us. If you contact us or apply to the partner program, we keep the emails you send.</p>
 <h2>Cookies and browser storage</h2>
 <ul>
-<li><strong>ns_ref</strong> (cookie and local storage, 90 days): set only when you arrive through a partner's link. It holds only the partner code, which we pass to Stripe checkout so the partner can be credited if you buy.</li>
-<li><strong>ns_attr</strong> (cookie and local storage, 90 days): set only when you arrive from a campaign link. It holds the campaign details from that link (utm values, gclid, or fbclid). When there is no partner code and the link was a paid campaign, we pass a short campaign id to Stripe checkout.</li>
+<li><strong>ns_ref</strong> (cookie and local storage, 90 days): set only when you arrive through a partner's link. It holds only the partner code so we can credit the partner if a quoted engagement is later confirmed by email.</li>
+<li><strong>ns_attr</strong> (cookie and local storage, 90 days): set only when you arrive from a campaign link. It holds the campaign details from that link (utm values, gclid, or fbclid).</li>
 <li><strong>namedscan_sub</strong> (local storage): set only for subscribers, as described above.</li>
 </ul>
 <p>We use Google Analytics 4 (measurement ID G-ZYW5LZ3DMH) to understand how visitors use this site. Google Analytics may set cookies such as <code>_ga</code> and <code>_ga_*</code> and collect pages viewed, referring site, device and browser type, and an approximate location derived from IP address. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>. We do not currently use Meta advertising tags. If we turn any advertising tags on, we will update this policy first.</p>
@@ -49,13 +49,13 @@
 <h2>Hosting</h2>
 <p>The website is hosted on GitHub Pages, and GitHub may collect technical information such as IP addresses in its server logs. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub privacy statement</a>. Cloudflare, which runs our scanning service, processes your IP address when your browser connects to it.</p>
 <h2>Service providers</h2>
-<p>We use GitHub to host the website, Cloudflare to run the scanning service and store scan records, OpenAI to collect ChatGPT answers, Stripe to process payments, FormSubmit to deliver contact form messages, and Google (Gmail) to send and receive email. They process information on our behalf to provide these services.</p>
+<p>We use GitHub to host the website, Cloudflare to run the scanning service and store scan records, OpenAI to collect ChatGPT answers, FormSubmit to deliver quote and contact form messages, and Google (Gmail) to send and receive email. They process information on our behalf to provide these services. Payment for quoted work is arranged manually by invoice outside this website.</p>
 <h2>How we use information</h2>
 <ul>
 <li>To run your scan and show or email you the results.</li>
-<li>To reply to your questions and provide any service you buy.</li>
+<li>To reply to your questions and quote requests, and to provide any service you accept by invoice.</li>
 <li>To send occasional updates about your scan or plan. You can ask us to stop at any time.</li>
-<li>To credit and pay referral partners.</li>
+<li>To credit and pay referral partners when a referred engagement is confirmed.</li>
 </ul>
 <p>We do not sell your personal information, and we do not share it with third parties for their own marketing.</p>
 <h2>How long we keep information</h2>

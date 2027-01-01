@@ -1,8 +1,8 @@
 // NamedScan referral and campaign attribution.
 // A visit with ?ref=CODE stores CODE for 90 days (localStorage + ns_ref cookie).
 // A visit with utm_*, gclid, or fbclid stores those values for 90 days (localStorage + ns_attr cookie).
-// Stripe client_reference_id is the creator ref when one is stored.
 // With no ref and a paid source, it is a compact id such as ads_google_local.
+// On-site payment links were removed; quote requests go through /quote/.
 (function () {
   var DAYS = 90, MS = DAYS * 864e5, REF_KEY = "ns_ref", ATTR_KEY = "ns_attr";
   var REF_RE = /^[A-Z0-9_]{2,40}$/;
@@ -89,16 +89,4 @@
   }
   window.NS_ADS_REF = adsRef(window.NS_ATTR);
   window.nsClientReference = function () { return window.NS_REF || window.NS_ADS_REF || ""; };
-
-  function tag(a) {
-    var id = window.nsClientReference();
-    if (!id || !a || !a.href || a.href.indexOf("https://buy.stripe.com/") !== 0) return;
-    try {
-      var u = new URL(a.href);
-      if (!u.searchParams.get("client_reference_id")) { u.searchParams.set("client_reference_id", id); a.href = u.toString(); }
-    } catch (e) {}
-  }
-  function tagAll() { Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://buy.stripe.com/"]'), tag); }
-  document.addEventListener("click", function (e) { var a = e.target && e.target.closest ? e.target.closest("a") : null; tag(a); }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagAll); else tagAll();
 })();

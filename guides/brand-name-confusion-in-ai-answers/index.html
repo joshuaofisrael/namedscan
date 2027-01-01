@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixing brand-name confusion in AI answers | NamedScan</title>
+<meta name="description" content="When two companies share a name, AI answers mix them up. How to publish a stable entity: legal name, category, official URL, and sameAs links.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/brand-name-confusion-in-ai-answers/">
+<meta property="og:title" content="Fixing brand-name confusion in AI answers | NamedScan">
+<meta property="og:description" content="When two companies share a name, AI answers mix them up. How to publish a stable entity: legal name, category, official URL, and sameAs links.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/brand-name-confusion-in-ai-answers/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "When an AI answer mixes up two brands with the same name", "description": "When two companies share a name, AI answers mix them up. How to publish a stable entity: legal name, category, official URL, and sameAs links.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/brand-name-confusion-in-ai-answers/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Brand-name confusion</p>
+<h1>When an AI answer mixes up two brands with the same name</h1>
+<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+
+
+<p class="lede">Assistants resolve names the way a hurried researcher does: they grab the most available cluster of pages and write as if that cluster were one entity. If another company, a person, a town, or a product already owns the same words, your facts get attached to the wrong subject, or the answer hedges and names neither of you cleanly.</p>
+
+<h2>The usual collisions</h2>
+<ul class="list">
+<li>Two unrelated companies share a short brand, such as "Apex" or "Summit Dental."</li>
+<li>A product name is also a common noun.</li>
+<li>A founder and the company use the same public name.</li>
+<li>An old DBA, a franchise, and the current legal name all appear online.</li>
+<li>A directory lists a similar name with a different phone number.</li>
+</ul>
+<p>Ask a branded prompt and read the sources. If the cited pages describe another city, another category, or another website, you have a collision, not a ranking problem.</p>
+
+<h2>Give the entity one official sentence</h2>
+<p>The homepage and the About page should be able to finish this sentence without a slogan: "[Brand] is [category] operated by [legal name], at [official URL], serving [place or market]." Joshua Israel Ventures LLC does that for NamedScan on the <a href="/about.html">About page</a>. The legal name, the trade name, and the URL sit in the same paragraph so a retriever does not have to guess.</p>
+<p>Use one spelling. "NamedScan", "Named Scan", and "Namedscan.com" as three brands is how collisions start inside your own site.</p>
+
+<h2>Connect the profiles you control</h2>
+<p>Organization markup can carry <code>sameAs</code> links to the profiles that are actually yours: the official site, a Wikidata item if one exists, a Google Business Profile, a LinkedIn company page, an app store listing. Only list URLs you control or that clearly identify the same entity. A sameAs link to a similarly named company makes the collision worse.</p>
+<p>Generate a starter node with the <a href="/tools/robots-schema-checker/">schema tool</a>, then edit it so the name matches the visible H1.</p>
+
+<h2>Disambiguate in plain text</h2>
+<p>If the collision is real, say so. "NamedScan is a reference site on AI search visibility. It is not a consumer credit scanner and not affiliated with any company that uses a similar name." One calm paragraph is more useful than a page of keywords. Put it on About, and repeat a shorter version in the homepage introduction if the collision shows up in branded answers.</p>
+
+<h2>Clean the listings that feed the mix-up</h2>
+<p>Open the sources an assistant cited. If a directory has an old phone number or a previous brand, correct the listing you control. Do not create a second listing to "outvote" the first. Duplicate listings are a common cause of split entities.</p>
+
+<h2>Test the fix</h2>
+<ol class="list">
+<li>Ask: "What is [exact brand name]?"</li>
+<li>Ask: "What is [exact brand name] [category] [city or official URL]?"</li>
+<li>Ask an unbranded category question.</li>
+<li>Record cited URLs and whether the facts match your site.</li>
+</ol>
+<p>If the disambiguated prompt is accurate and the bare name is not, the entity is still weak. Strengthen the official pages and the listings. If both prompts describe the wrong company, the other entity currently dominates the retrieved set. That takes consistent public facts over time. No markup tag forces the correction.</p>
+<p>Use the <a href="/ai-visibility-check/">brand checklist</a> to see which of these items are still open.</p>
+
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>

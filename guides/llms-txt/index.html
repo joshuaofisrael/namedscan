@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>llms.txt: what the file does and does not do | NamedScan</title>
+<meta name="description" content="llms.txt is a proposed markdown map for language models. It is not robots.txt, not a sitemap, and Google Search says it does not use the file.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/llms-txt/">
+<meta property="og:title" content="llms.txt: what the file does and does not do | NamedScan">
+<meta property="og:description" content="llms.txt is a proposed markdown map for language models. It is not robots.txt, not a sitemap, and Google Search says it does not use the file.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/llms-txt/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "llms.txt: a useful map, not a visibility switch", "description": "llms.txt is a proposed markdown map for language models. It is not robots.txt, not a sitemap, and Google Search says it does not use the file.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/llms-txt/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / llms.txt</p>
+<h1>llms.txt: a useful map, not a visibility switch</h1>
+<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+
+<p class="lede">llms.txt is a proposal to publish a markdown file, usually at <code>/llms.txt</code>, that points language models at the pages a site owner considers most useful. It is worth understanding. It is not worth treating as the reason ChatGPT or Google will cite you.</p>
+
+<h2>Where the idea comes from</h2>
+<p>Jeremy Howard published the proposal in September 2024 through Answer.AI and <a href="https://llmstxt.org/">llmstxt.org</a>. The problem it names is real: HTML pages are noisy, and a model or agent that wants a clean briefing has to guess which URLs matter. A short markdown index, with a title, a summary, and links, is easier to ingest than a marketing homepage.</p>
+<p>The widely copied shape looks like this:</p>
+<pre># Example Brand
+
+&gt; Example Brand sells replacement filters for commercial kitchens in the United States.
+
+## Docs
+- [Filter sizing](https://example.com/docs/sizing.md): how to match a filter to a hood model
+
+## Policies
+- [Warranty](https://example.com/warranty.md): coverage and claim steps</pre>
+<p>Later revisions of the proposal also talk about markdown versions of pages and link relations that point at those files. Documentation sites adopted the pattern quickly because coding agents need API references more than they need a hero image.</p>
+
+<h2>What the file can do</h2>
+<ul class="list">
+<li>Give a human or an agent a curated table of contents.</li>
+<li>Point at cleaner markdown copies of documentation.</li>
+<li>State, in one screen, what the site is and which URLs are canonical explanations.</li>
+</ul>
+<p>NamedScan publishes an <a href="/llms.txt">llms.txt</a> for that reason: it is a readable map of this site. The file does not grant crawl permission.</p>
+
+<h2>What the file cannot do</h2>
+<p><strong>It is not robots.txt.</strong> A line in llms.txt cannot allow GPTBot, block ClaudeBot, or override a Disallow. Access control stays in robots.txt and in server responses. The <a href="/guides/ai-crawlers-robots-txt/">crawler guide</a> covers those agents.</p>
+<p><strong>It is not a sitemap.</strong> A sitemap lists URLs for search engines. llms.txt is a short, annotated selection. If a page is missing from llms.txt, a crawler that already knows the URL can still fetch it, unless robots.txt or another control stops it.</p>
+<p><strong>Google Search says it does not use it.</strong> Google's guide to generative AI features on Search lists "LLMS.txt files and other special markup" among things you do not need for Google Search, including AI Overviews. Google says Search ignores those files for visibility and ranking. Creating one neither helps nor hurts Google Search, according to that page.</p>
+<p><strong>It is not a ranking factor anyone has documented as required.</strong> OpenAI, Perplexity, and Anthropic publish crawler rules. They do not tell site owners that an llms.txt file is required for search answers. Some tools may read the file. Many will ignore it. Absence of a public requirement is the fact that matters.</p>
+
+<h2>When publishing one is still reasonable</h2>
+<p>Publish llms.txt if you maintain documentation, a policy library, or a product with many similar URLs, and you want agents to land on the canonical explanation. Keep it short. Link to pages that a model can quote without scraping a cookie banner and a 2,000-word footer.</p>
+<p>Do not publish llms.txt instead of fixing a blocked OAI-SearchBot, a homepage that never states the brand name, or a product page that hides the price in an image. Those failures sit upstream of any optional map file.</p>
+
+<h2>A practical order of work</h2>
+<ol class="list">
+<li>Confirm robots.txt allows the search crawlers you care about.</li>
+<li>Confirm key pages return indexable HTML with the facts in text.</li>
+<li>Add Organization markup that matches the visible name and URL.</li>
+<li>If you still want a curated map, write llms.txt and keep it aligned with the sitemap.</li>
+</ol>
+<p>Check the first item with the <a href="/tools/robots-schema-checker/">robots checker</a>. Check the entity items with the <a href="/ai-visibility-check/">brand checklist</a>.</p>
+
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>

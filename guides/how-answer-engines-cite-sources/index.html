@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How ChatGPT, Perplexity, Claude, and Google cite sources | NamedScan</title>
+<meta name="description" content="How AI answer engines retrieve pages, attach citations, and why a brand mention is not the same as a linked source.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/how-answer-engines-cite-sources/">
+<meta property="og:title" content="How ChatGPT, Perplexity, Claude, and Google cite sources | NamedScan">
+<meta property="og:description" content="How AI answer engines retrieve pages, attach citations, and why a brand mention is not the same as a linked source.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/how-answer-engines-cite-sources/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How answer engines retrieve pages and attach citations", "description": "How AI answer engines retrieve pages, attach citations, and why a brand mention is not the same as a linked source.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/how-answer-engines-cite-sources/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / How answer engines cite sources</p>
+<h1>How answer engines retrieve pages and attach citations</h1>
+<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+
+
+<p class="lede">An AI answer is usually two products glued together: a retrieved set of pages, and a written summary. The citation is the system's claim that a sentence came from a page. The mention is only the brand name appearing in the prose. Those are different events, and they fail in different ways.</p>
+
+<h2>Retrieval comes first</h2>
+<p>ChatGPT search, Perplexity, Claude with search, and Google AI Overviews do not start from a private directory of approved brands. They start from an index or a live fetch. If the useful page is blocked, noindexed, or empty of the fact the question needs, the writer has less to cite. Allowing a crawler does not force a citation. Blocking the search crawler often removes the page from the candidate set.</p>
+<p>Google is explicit that AI Overviews and AI Mode use retrieval-augmented generation against the Search index, plus query fan-out into related searches. See <a href="https://developers.google.com/search/docs/appearance/ai-features">Google's generative AI guide</a>. OpenAI says OAI-SearchBot is the crawler for ChatGPT search. Perplexity says PerplexityBot surfaces and links sites in its results. Anthropic separates Claude-SearchBot from ClaudeBot. The <a href="/guides/ai-crawlers-robots-txt/">robots.txt guide</a> keeps those agents apart.</p>
+
+<h2>What a citation is</h2>
+<p>A citation is a link or source chip attached to a claim. On ChatGPT, OpenAI says a search answer may include citations and that a person can open them. Perplexity is built around numbered sources. Google shows supporting links beside generative answers. In every case, the citation is only as good as the page behind it. Open the link. If the page does not contain the phone number, price, or definition the answer used, the citation is weak even if your brand was named.</p>
+
+<h2>What a mention is</h2>
+<p>A mention is the string of your name. It can come from a retrieved page, from another site that talks about you, or from the model's prior training. A mention without a link can still send a customer looking for you. It is not evidence that your site was retrieved. Track mentions and citations in separate columns. The <a href="/guides/brand-mentions-vs-ai-recommendations/">mentions versus recommendations</a> guide covers the local-business version of this split.</p>
+
+<h2>Why the same question cites different pages</h2>
+<ul class="list">
+<li>The product rewrites the query before it searches.</li>
+<li>Location, language, and account settings change the candidate set.</li>
+<li>Indexes refresh on their own schedule. A robots.txt edit can take about a day to matter.</li>
+<li>Two runs of the same prompt can retrieve overlapping but not identical pages.</li>
+</ul>
+<p>That is why a single screenshot is a poor baseline. Save the date, the exact prompt, the cited URLs, and whether the answer used search at all.</p>
+
+<h2>Pages that are easier to cite</h2>
+<p>Retrieval systems favor pages that state the needed fact in ordinary text, on a stable URL, under a clear publisher name. A PDF brochure, a fact that exists only inside an image, or a homepage that never says what the company sells, gives the writer less to quote. Structured data can repeat those facts. It does not replace them. See <a href="/guides/schema-markup-for-ai-search/">schema markup</a>.</p>
+<p>Third-party pages matter because the engine may trust a directory, a standards body, or a news article more than a thin vendor homepage. The fix is not to spam mentions. It is to make the official page the clearest statement of the fact, and to correct listings you control when they disagree.</p>
+
+<h2>A citation log you can keep</h2>
+<pre>Date:
+Product: ChatGPT / Perplexity / Claude / Google AI Overview
+Prompt:
+Search or sources visible: yes / no
+Brands named:
+Cited URLs:
+Did the cited page support the sentence: yes / no
+Was our official URL cited: yes / no
+Notes:</pre>
+<p>Run the same log on a branded prompt and an unbranded prompt. The first tests whether the system can find you. The second tests whether it chooses you when the customer does not type your name.</p>
+
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>

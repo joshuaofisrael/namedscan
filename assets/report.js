@@ -1,18 +1,13 @@
 // NamedScan report rendering (on page) and branded PDF (jsPDF, loaded on demand in the browser). No secrets here.
 var NS_API = "https://namedscan-api.joshofisrael.workers.dev";
-var NS_LINKS = { single_report: "https://buy.stripe.com/aFa7sMc2A6c96FF3vWb3q1s", done_for_you: "https://buy.stripe.com/cNicN63w4cAx2ppgiIb3q1r" };
-// checkout link with the buyer's email prefilled (Stripe Payment Links support prefilled_email); ref.js adds any partner code at click time
-function nsBuy(plan, email) {
-  var u = NS_LINKS[plan];
-  if (email && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) u += (u.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
-  var refId = window.nsClientReference ? window.nsClientReference() : (window.NS_REF || window.NS_ADS_REF || "");
-  if (refId) u += (u.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(refId);
-  return u;
+var NS_QUOTE = "/quote/";
+function nsQuote(plan) {
+  return NS_QUOTE + "?product=" + encodeURIComponent(plan || "");
 }
 function nsUnlockButtons(email) {
-  return '<div class="cta unlock-cta"><a class="btn" href="' + nsEsc(nsBuy("single_report", email)) + '" data-plan="single_report">Full report $5</a>' +
-    '<a class="btn ghost" href="' + nsEsc(nsBuy("done_for_you", email)) + '" data-plan="done_for_you">Done For You $300 a month</a></div>' +
-    '<p class="note">The $5 report is a one time snapshot of whether ChatGPT names you. Done For You at $300 a month means we make the fixes and rerun the report each month. Your report is emailed to you, usually within one business day. Orders placed on weekends may be delayed.</p>';
+  return '<div class="cta unlock-cta"><a class="btn" href="' + nsEsc(nsQuote("single_report")) + '" data-plan="single_report">Request a quote</a>' +
+    '<a class="btn ghost" href="' + nsEsc(nsQuote("done_for_you")) + '" data-plan="done_for_you">Get a quote for Done For You</a></div>' +
+    '<p class="note">Guide prices start from $5 for a one time report and from $300 a month for Done For You. Submit a quote request and we reply by email with a price. No payment is taken on this site.</p>';
 }
 function nsLocked(title, rows) {
   var fake = [];
