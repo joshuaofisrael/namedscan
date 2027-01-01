@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/",
+    "violations": [],
+    "passes": 32,
+    "incomplete": 2
+  },
+  {
+    "path": "/privacy.html",
+    "violations": [],
+    "passes": 25,
+    "incomplete": 0
+  },
+  {
+    "path": "/ai-visibility-check/",
+    "violations": [],
+    "passes": 30,
+    "incomplete": 0
+  },
+  {
+    "path": "/disclaimer.html",
+    "violations": [],
+    "passes": 25,
+    "incomplete": 0
+  }
+]

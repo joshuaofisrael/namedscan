@@ -96,8 +96,12 @@
     var d = new FormData(f);
     var p = {};
     ["name", "email", "business", "website", "city", "state", "category", "hp", "access_key"].forEach(function (k) { p[k] = (d.get(k) || "").toString().trim(); });
-    var attr = window.NS_ATTR || {};
-    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach(function (k) { if (attr[k]) p[k] = attr[k]; });
+    // LEGAL_HOLD_SCAN_CAMPAIGN_ATTR: do not send campaign/click ids with scan payloads.
+    var holdAttr = !(window.NS_TRACK && window.NS_TRACK.LEGAL_HOLD_SCAN_CAMPAIGN_ATTR === false);
+    if (!holdAttr) {
+      var attr = window.NS_ATTR || {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach(function (k) { if (attr[k]) p[k] = attr[k]; });
+    }
     if (p.website && !/^https?:\/\//i.test(p.website)) p.website = "https://" + p.website;
     if (!p.access_key) delete p.access_key;
     retries = 0;
