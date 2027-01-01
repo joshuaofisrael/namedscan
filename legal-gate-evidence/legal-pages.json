@@ -1,0 +1,132 @@
+{
+  "ranAt": "2027-01-01T02:39:36.008Z",
+  "local": {
+    "label": "local_branch",
+    "rows": [
+      {
+        "url": "http://127.0.0.1:8765/privacy.html",
+        "status": 200,
+        "title": "Privacy policy | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/terms.html",
+        "status": 200,
+        "title": "Terms of service | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/disclaimer.html",
+        "status": 200,
+        "title": "Disclaimer | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/contact/",
+        "status": 200,
+        "title": "Contact | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/editorial/",
+        "status": 200,
+        "title": "Editorial policy | NamedScan",
+        "hasContact": false,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/image-policy/",
+        "status": 200,
+        "title": "Image policy | NamedScan",
+        "hasContact": false,
+        "hasLlc": true
+      },
+      {
+        "url": "http://127.0.0.1:8765/about.html",
+        "status": 200,
+        "title": "About NamedScan: AI Visibility and ChatGPT Scores",
+        "hasContact": true,
+        "hasLlc": true
+      }
+    ]
+  },
+  "live": {
+    "label": "live_namedscan",
+    "rows": [
+      {
+        "url": "https://namedscan.com/privacy",
+        "status": 200,
+        "title": "Privacy policy | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/terms",
+        "status": 200,
+        "title": "Terms of use | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/disclaimer",
+        "status": 200,
+        "title": "Disclaimer | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/contact/",
+        "status": 200,
+        "title": "Contact NamedScan about AI SEO | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/editorial/",
+        "status": 200,
+        "title": "Editorial policy | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/image-policy/",
+        "status": 200,
+        "title": "Image policy | NamedScan",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/about",
+        "status": 200,
+        "title": "About NamedScan | Joshua Israel Ventures LLC",
+        "hasContact": true,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/tools/",
+        "status": 200,
+        "title": "Free AI visibility tools | NamedScan",
+        "hasContact": false,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/tools/robots-schema-checker/",
+        "status": 200,
+        "title": "AI crawler robots.txt and schema checker | NamedScan",
+        "hasContact": false,
+        "hasLlc": true
+      },
+      {
+        "url": "https://namedscan.com/ai-visibility-check/",
+        "status": 200,
+        "title": "Brand AI-readiness checklist | NamedScan",
+        "hasContact": false,
+        "hasLlc": true
+      }
+    ]
+  }
+}

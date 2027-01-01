@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": 18,
+        "sample": [
+          [
+            ".small"
+          ],
+          [
+            ".cta > .btn[href$=\"#scan\"]"
+          ],
+          [
+            ".badge"
+          ]
+        ]
+      }
+    ],
+    "passes": 32,
+    "incomplete": 2
+  },
+  {
+    "path": "/privacy.html",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": 11,
+        "sample": [
+          [
+            ".small"
+          ],
+          [
+            "p:nth-child(5) > a"
+          ],
+          [
+            "a[href$=\"privacy\"]"
+          ]
+        ]
+      }
+    ],
+    "passes": 25,
+    "incomplete": 0
+  },
+  {
+    "path": "/ai-visibility-check/",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": 11,
+        "sample": [
+          [
+            ".small"
+          ],
+          [
+            ".crumbs > a[href=\"/\"]"
+          ],
+          [
+            ".note:nth-child(5) > a[href$=\"privacy.html\"]"
+          ]
+        ]
+      }
+    ],
+    "passes": 30,
+    "incomplete": 0
+  },
+  {
+    "path": "/disclaimer.html",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": 8,
+        "sample": [
+          [
+            ".small"
+          ],
+          [
+            "p:nth-child(3) > a[href$=\"terms.html\"]"
+          ],
+          [
+            "p:nth-child(9) > a[href$=\"terms.html\"]"
+          ]
+        ]
+      }
+    ],
+    "passes": 25,
+    "incomplete": 0
+  }
+]

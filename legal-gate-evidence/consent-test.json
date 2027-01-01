@@ -1,0 +1,138 @@
+{
+  "note": "Real geo-IP cannot be simulated; EEA-like run uses de-DE + Europe/Berlin locale/timezone only.",
+  "ranAt": "2027-01-01T02:38:15.855Z",
+  "local_us": {
+    "context": "local_us",
+    "base": "http://127.0.0.1:8765",
+    "steps": [
+      {
+        "label": "first_load_before_interaction",
+        "trackingRequests": [],
+        "cookies": [],
+        "localStorageKeys": [],
+        "consent": null,
+        "bannerVisible": 1
+      },
+      {
+        "label": "after_reject",
+        "trackingRequests": [],
+        "cookies": [],
+        "consent": "{\"choice\":\"rejected\",\"ts\":1798771098569}"
+      },
+      {
+        "label": "after_withdraw_reject",
+        "trackingRequests": [],
+        "consent": "{\"choice\":\"rejected\",\"ts\":1798771100900}"
+      },
+      {
+        "label": "after_accept",
+        "trackingRequests": [
+          "https://www.googletagmanager.com/gtag/js",
+          "https://static.cloudflareinsights.com/beacon.min.js",
+          "https://www.google-analytics.com/g/collect"
+        ],
+        "cookies": [
+          "_ga",
+          "_ga_ZYW5LZ3DMH"
+        ],
+        "consent": "{\"choice\":\"accepted\",\"ts\":1798771102733}"
+      }
+    ],
+    "cookieSettingsCount": 1,
+    "acceptAndRejectExist": {
+      "accept": 1,
+      "reject": 1
+    }
+  },
+  "local_eea_like": {
+    "context": "local_eea_like",
+    "base": "http://127.0.0.1:8765",
+    "steps": [
+      {
+        "label": "first_load_before_interaction",
+        "trackingRequests": [],
+        "cookies": [],
+        "localStorageKeys": [],
+        "consent": null,
+        "bannerVisible": 1
+      },
+      {
+        "label": "after_reject",
+        "trackingRequests": [],
+        "cookies": [],
+        "consent": "{\"choice\":\"rejected\",\"ts\":1798771108434}"
+      },
+      {
+        "label": "after_withdraw_reject",
+        "trackingRequests": [],
+        "consent": "{\"choice\":\"rejected\",\"ts\":1798771110767}"
+      },
+      {
+        "label": "after_accept",
+        "trackingRequests": [
+          "https://www.googletagmanager.com/gtag/js",
+          "https://static.cloudflareinsights.com/beacon.min.js",
+          "https://www.google-analytics.com/g/collect"
+        ],
+        "cookies": [
+          "_ga",
+          "_ga_ZYW5LZ3DMH"
+        ],
+        "consent": "{\"choice\":\"accepted\",\"ts\":1798771112600}"
+      }
+    ],
+    "cookieSettingsCount": 1,
+    "acceptAndRejectExist": {
+      "accept": 1,
+      "reject": 1
+    }
+  },
+  "local_gpc": {
+    "context": "local_gpc",
+    "note": "Sec-GPC:1 header set; navigator.globalPrivacyControl forced true (header alone is not JS-readable).",
+    "steps": [
+      {
+        "label": "first_load_with_gpc",
+        "trackingRequests": [],
+        "consent": "{\"choice\":\"rejected\",\"ts\":1798771115779}",
+        "bannerVisible": 0
+      }
+    ]
+  },
+  "live_us_current_prod": {
+    "context": "live_us_current_prod",
+    "base": "https://namedscan.com",
+    "steps": [
+      {
+        "label": "first_load_before_interaction",
+        "trackingRequests": [
+          "https://static.cloudflareinsights.com/beacon.min.js",
+          "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+          "https://www.googletagmanager.com/gtag/js",
+          "https://www.google-analytics.com/g/collect"
+        ],
+        "cookies": [
+          "_ga",
+          "_ga_ZYW5LZ3DMH"
+        ],
+        "localStorageKeys": [],
+        "consent": null,
+        "bannerVisible": 0
+      },
+      {
+        "label": "after_reject",
+        "note": "no visible reject control (likely GPC auto-reject or prior state)"
+      }
+    ],
+    "cookieSettingsCount": 0,
+    "acceptAndRejectExist": {
+      "accept": 0,
+      "reject": 0
+    }
+  },
+  "live_tools_probe": {
+    "toolUploadOrApiRequests": [
+      "POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZYW5LZ3DMH&gtm=45je6cg1v9285406564za208zd9285406564xf1&_p=1798771122079&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=726389142.1798771122&frm=0&ngs=1&pscdl=noapi&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~119793973~120385422~121049589~124411064~124896446~125040403~125040411&sid=1798771122&sct=1&seg=0&dl=https%3A%2F%2Fnamedscan.com%2Ftools%2Frobots-schema-checker%2F&dt=AI%20crawler%20robots.txt%20and%20schema%20checker%20%7C%20NamedScan&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=355"
+    ]
+  }
+}
