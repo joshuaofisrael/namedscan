@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema.org Organization, FAQ, and Product markup for AI search | NamedScan</title>
+<meta name="description" content="How to write Organization, FAQPage, and Product JSON-LD that matches the page, and what structured data does not guarantee in AI answers.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namedscan.com/guides/schema-markup-for-ai-search/">
+<meta property="og:title" content="Schema.org Organization, FAQ, and Product markup for AI search | NamedScan">
+<meta property="og:description" content="How to write Organization, FAQPage, and Product JSON-LD that matches the page, and what structured data does not guarantee in AI answers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://namedscan.com/guides/schema-markup-for-ai-search/">
+<meta property="og:site_name" content="NamedScan">
+<meta property="og:image" content="https://namedscan.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namedscan.com/assets/og-default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Organization, FAQ, and Product schema for pages AI systems retrieve", "description": "How to write Organization, FAQPage, and Product JSON-LD that matches the page, and what structured data does not guarantee in AI answers.", "dateModified": "22 December 2026", "author": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "publisher": {"@type": "Organization", "name": "NamedScan", "url": "https://namedscan.com/"}, "mainEntityOfPage": "https://namedscan.com/guides/schema-markup-for-ai-search/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30">NamedScan</a><ul><li><a href="/guides/">Guides</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about.html">About</a></li><li><a href="/contact/">Contact</a></li></ul><a class="btn small" href="/ai-visibility-check/">Brand checklist</a></div></header>
+<main>
+<section><div class="wrap legal">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Schema markup</p>
+<h1>Organization, FAQ, and Product schema for pages AI systems retrieve</h1>
+<p class="meta">Updated 22 December 2026. NamedScan is not affiliated with the vendors named on this page.</p>
+
+<p class="lede">Structured data does not buy a citation. Google's generative AI guide says schema is not required for generative AI search, and that there is no special schema type you must add for those features. Markup still earns its keep: it states the entity, the product, and the questions in a form machines already parse, and it remains part of ordinary Google rich-result eligibility.</p>
+
+<h2>Rules that keep markup honest</h2>
+<ul class="list">
+<li>Use JSON-LD in a <code>script type="application/ld+json"</code> block.</li>
+<li>The name, URL, price, and FAQ answers in the markup must match what a visitor can read.</li>
+<li>Give the publisher a stable <code>@id</code>, such as <code>https://example.com/#organization</code>, and reuse it.</li>
+<li>Do not mark up reviews you do not display, or FAQs that exist only in the JSON.</li>
+</ul>
+<p>Paste a page into the <a href="/tools/robots-schema-checker/">schema checker</a> after you publish. It flags missing names, empty FAQ answers, and Product nodes with no offer or review.</p>
+
+<h2>Organization: the entity record</h2>
+<p>An Organization node answers "who publishes this site?" Use the public brand name, the official URL, and a logo. Add <code>sameAs</code> for profiles you control. If the brand is a local storefront, LocalBusiness can carry address and telephone as well.</p>
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "Harbor Street Bakery",
+  "url": "https://example.com/",
+  "logo": "https://example.com/logo.png",
+  "email": "hello@example.com",
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q0",
+    "https://www.google.com/maps?cid=000"
+  ]
+}</pre>
+<p>Harbor Street Bakery is a fictional example. Replace every field. A sameAs URL that 404s is worse than no sameAs, because it trains a mismatch. The <a href="/guides/brand-name-confusion-in-ai-answers/">brand-name guide</a> covers collisions.</p>
+
+<h2>FAQPage: only for questions on the page</h2>
+<p>FAQ markup is a pair of visible question and answer. Google has narrowed FAQ rich results over time, so do not add FAQPage just to chase a snippet. It can still help other parsers see the Q&amp;A structure. Each Question needs a <code>name</code> and an <code>acceptedAnswer</code> with <code>text</code>.</p>
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Do you ship frozen dough nationwide?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Harbor Street Bakery sells frozen dough only for pickup in Portland, Oregon."
+    }
+  }]
+}</pre>
+<p>If the page does not contain that question and answer in HTML, delete the markup. Hidden FAQ JSON is the pattern spam systems already know.</p>
+
+<h2>Product: name the thing, then the offer</h2>
+<p>A Product node belongs on a product page, not on a blog post that mentions the product in passing. At minimum, name the product. If you publish a price, put it in an Offer with a currency. Identifiers such as sku, gtin, or brand help when several products share a nickname.</p>
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Street country loaf, 900g",
+  "sku": "HSB-LOAF-900",
+  "brand": {"@type": "Brand", "name": "Harbor Street Bakery"},
+  "offers": {
+    "@type": "Offer",
+    "price": "8.50",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://example.com/products/country-loaf"
+  }
+}</pre>
+<p>Google product results and Merchant Center feeds are a separate pipeline from a chat citation. Keep the on-page price, the Offer, and any feed in agreement. An assistant that retrieves a stale price from an old page will repeat the stale price.</p>
+
+<h2>What to put on which page</h2>
+<table>
+<thead><tr><th>Page</th><th>Useful types</th><th>Skip</th></tr></thead>
+<tbody>
+<tr><td>Homepage</td><td>Organization or LocalBusiness, WebSite</td><td>Product markup for the whole catalog</td></tr>
+<tr><td>About</td><td>Organization, AboutPage</td><td>FAQ blocks copied from the homepage</td></tr>
+<tr><td>Product detail</td><td>Product, Offer, BreadcrumbList</td><td>A second Organization with a different name</td></tr>
+<tr><td>Help article with real Q&amp;A</td><td>FAQPage or Article</td><td>FAQ markup on a page with no questions</td></tr>
+</tbody>
+</table>
+
+<h2>How this meets AI retrieval</h2>
+<p>When an answer engine retrieves your page, it mostly reads the HTML. JSON-LD is a second copy of the facts. If the two copies disagree, the system has two stories. If the HTML never states the facts, markup alone is a thin substitute. Write the sentence a person can quote, then mirror it in JSON-LD.</p>
+<p>Related: <a href="/guides/how-answer-engines-cite-sources/">how citations are chosen</a>, <a href="/guides/llms-txt/">llms.txt</a>.</p>
+
+</div></section>
+</main>
+<footer>
+ <div class="wrap row">
+  <div><strong style="color:#fff">NamedScan</strong><br>Free guides and tools on how AI answer engines cite websites. Published by Joshua Israel Ventures LLC. No ranking or citation is guaranteed.</div>
+  <nav class="legal-links" aria-label="Site and legal links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/editorial/">Editorial policy</a><a href="/image-policy/">Image policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact/">Contact</a></nav>
+ </div>
+ <div class="wrap copy"><p>&copy; 2026 Joshua Israel Ventures LLC. NamedScan is a trade name of Joshua Israel Ventures LLC.</p></div>
+</footer>
+
+<script src="/js/tracking-config.js" defer></script>
+<script src="/js/tracking.js" defer></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5d61f9937f5f4f67b6356eba1a52abf6"}'></script>
+</body>
+</html>
